@@ -4,6 +4,8 @@ Tony 的 Reddit 发帖日历（2026-12-28 → 2027-01-17，三周 19 篇），�
 
 **线上地址**：https://lan914-7.github.io/reddit-calendar/
 
+> 站点文件同时发布在 `lan914-7/lan914-7.github.io` 仓库的 `reddit-calendar/` 目录下（GitHub Pages 自动部署）。本仓库保留同版本源码。
+
 ## 它能做什么
 
 - 按周查看每天发哪个版、哪篇帖子、什么状态、当天要注意什么
@@ -18,4 +20,8 @@ Conol 笔记《Reddit 发帖市场日历》（2026-12-25 版）。
 
 ## 更新方式
 
-在 Conol 里让 Agent 改日历笔记后，重新生成 `index.html` 提交到本仓库，Pages 会自动部署。
+在 Conol 里改完日历后，重新生成 `index.html`，同时更新：
+- 本仓库 `index.html`
+- `lan914-7/lan914-7.github.io` 仓库的 `reddit-calendar/index.html`
+
+推送后 Pages 会自动重新部署。
