@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reddit 发帖日历 · 2026-12-28 → 2027-01-17</title>
+<meta name="description" content="Tony 的 Reddit 发帖日历：三周 19 篇，按天排好板块、帖子与注意事项。">
+<style>
+:root{
+  --paper:#F4F2ED; --ink:#1B1B1D; --muted:#6B6B70; --line:#DEDAD1; --card:#FFFFFF;
+  --owt:#2F5BEA; --kbd:#B57A00; --cohdl:#6B45C6; --conol:#1F8A5B;
+  --accent:#FFE138; --ok:#1F8A5B;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Noto Sans SC","Microsoft YaHei",sans-serif}
+button,input,select{font:inherit;color:inherit}
+a{color:inherit}
+.wrap{max-width:1360px;margin:0 auto;padding:0 26px 70px}
+
+/* hero */
+.hero{padding:34px 0 8px}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+h1{font-size:44px;margin:6px 0 8px;letter-spacing:-.01em;line-height:1.08;font-weight:700}
+.lede{color:var(--muted);margin:0;font-size:16px}
+.stats{display:flex;gap:24px}
+.stat b{display:block;font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.15}
+.stat span{font-size:12px;color:var(--muted)}
+.legend{display:flex;gap:18px;margin-top:18px;font-size:13px;color:#3a3a40;flex-wrap:wrap;align-items:center}
+.lg{display:inline-flex;align-items:center;gap:6px}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.dot.owt{background:var(--owt)} .dot.kbd{background:var(--kbd)} .dot.cohdl{background:var(--cohdl)} .dot.conol{background:var(--conol)}
+.lg-sep{color:#c8c4b8}
+
+/* toolbar */
+.toolbar{position:sticky;top:0;z-index:30;background:rgba(244,242,237,.93);backdrop-filter:blur(10px);
+  padding:10px 0 12px;margin:14px 0 20px;border-bottom:1px solid var(--line)}
+.trow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.trow + .trow{margin-top:10px}
+.tabs{display:inline-flex;background:#E8E5DC;border-radius:12px;padding:4px;gap:2px}
+.tab{border:0;background:transparent;padding:8px 14px;border-radius:9px;font-size:14px;color:#4a4a50;cursor:pointer;white-space:nowrap}
+.tab.active{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08);font-weight:600}
+.search{flex:1 1 220px;min-width:180px}
+.search input{width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:11px;background:#fff}
+.search input:focus{outline:2px solid #C9C3B4;outline-offset:0}
+select{padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:#fff}
+.fchips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fchip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;
+  color:#3e3e44;display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
+.fchip .cnt{opacity:.55;font-variant-numeric:tabular-nums}
+.fchip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.fchip.p-OWT.active{background:var(--owt);border-color:var(--owt)}
+.fchip.p-KBD.active{background:var(--kbd);border-color:var(--kbd)}
+.fchip.p-CoHDL.active{background:var(--cohdl);border-color:var(--cohdl)}
+.fchip.p-Conol.active{background:var(--conol);border-color:var(--conol)}
+.hideblank{margin-left:auto;font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:center;cursor:pointer;white-space:nowrap}
+.resetbtn{border:0;background:none;text-decoration:underline;color:var(--muted);font-size:13px;cursor:pointer;padding:4px 2px}
+.resetbtn:hover{color:var(--ink)}
+
+/* prep */
+.prep{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:28px;
+  display:flex;gap:26px;flex-wrap:wrap;align-items:flex-start}
+.prep-title{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;white-space:nowrap;padding-top:2px}
+.prep-tag{background:var(--accent);color:#332a00;font-size:12px;font-weight:700;border-radius:6px;padding:2px 7px}
+.prep ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;flex:1 1 560px}
+.prep label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:14px;line-height:1.5}
+.prep input{margin-top:4px;accent-color:var(--ink);width:15px;height:15px;flex:none}
+.prep .done{color:#9a9a9f;text-decoration:line-through}
+
+/* weeks */
+.week{margin-bottom:34px}
+.week-head{display:flex;align-items:baseline;gap:12px;margin:0 0 12px;flex-wrap:wrap}
+.week-head h2{font-size:19px;margin:0;font-weight:700}
+.week-range{color:var(--muted);font-size:14px}
+.week-sum{margin-left:auto;font-size:13px;color:var(--muted)}
+.week-count{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}
+@media(max-width:1150px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:820px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.grid{grid-template-columns:1fr}}
+
+.day{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 13px 13px;min-height:190px;
+  display:flex;flex-direction:column;gap:6px;cursor:pointer;position:relative;text-align:left;
+  transition:transform .12s ease,box-shadow .12s ease,border-color .12s ease;-webkit-tap-highlight-color:transparent}
+.day:hover{transform:translateY(-2px);box-shadow:0 1px 2px rgba(20,18,12,.05),0 10px 26px rgba(20,18,12,.08);border-color:#c9c4b7}
+.day:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.day-head{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.date{font-size:17px;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.head-right{display:inline-flex;align-items:center;gap:6px}
+.dow{font-size:12px;color:var(--muted)}
+.check{width:17px;height:17px;border-radius:50%;border:1.5px solid #d5d0c4;display:inline-grid;place-items:center;
+  font-size:11px;line-height:1;color:transparent;flex:none}
+.day.done .check{background:var(--ok);border-color:var(--ok);color:#fff}
+.day .sub{font-size:14px;font-weight:600;color:#2a2a2f;word-break:break-word;letter-spacing:-.005em}
+.day .ttl{font-size:13.5px;font-weight:600;line-height:1.4;color:#2f2f36}
+.day .notes{font-size:12.5px;color:#66666d;line-height:1.5;display:grid;gap:1px}
+.day .notes div{position:relative;padding-left:10px}
+.day .notes div::before{content:"";position:absolute;left:0;top:.62em;width:3px;height:3px;border-radius:50%;background:#b9b4a7}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chip{font-size:11.5px;font-weight:600;padding:2px 7px;border-radius:6px;line-height:1.5;white-space:nowrap}
+.chip.p-OWT{background:rgba(47,91,234,.10);color:var(--owt)}
+.chip.p-KBD{background:rgba(181,122,0,.13);color:#8a5d00}
+.chip.p-CoHDL{background:rgba(107,69,198,.12);color:#5a35b5}
+.chip.p-Conol{background:rgba(31,138,91,.12);color:#176c47}
+.s-done{background:#E4F3EA;color:#176c47}
+.s-img{background:#FCEFD4;color:#845800}
+.s-none{background:#E9E8E2;color:#55555b}
+.s-new{background:#E6EAFB;color:#2f43a8}
+.s-gate{background:#FBE3D3;color:#94410f}
+.s-blank{background:#EFEDE6;color:#7a7a80}
+.chip.show{background:var(--accent);color:#332a00}
+.chip.today{background:var(--ink);color:#fff}
+.day.showcase{border-color:#E8C93C;box-shadow:inset 0 0 0 1px #FFE138}
+.day.showcase:hover{box-shadow:inset 0 0 0 1px #FFE138,0 10px 26px rgba(20,18,12,.08)}
+.day.blank{background:transparent;border-style:dashed;color:var(--muted);min-height:150px}
+.day.blank:hover{transform:none;box-shadow:none;border-color:var(--line)}
+.day.blank .sub{color:#8a8a90;font-weight:600}
+.day.blank .ttl{display:none}
+.day.today::after{content:"今天";position:absolute;right:10px;bottom:10px;font-size:11px;font-weight:700;background:var(--ink);color:#fff;border-radius:6px;padding:1px 6px}
+
+/* sections */
+.sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:42px 0 14px}
+.sec-head h2{font-size:22px;margin:0;font-weight:700}
+.hint{font-size:12.5px;color:var(--muted)}
+.rule-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:820px){.rule-grid{grid-template-columns:1fr}}
+details.rule{background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 14px}
+details.rule summary{list-style:none;display:flex;gap:8px;align-items:center;padding:12px 0;cursor:pointer;font-weight:600;font-size:14px}
+details.rule summary::-webkit-details-marker{display:none}
+details.rule summary::after{content:"+";margin-left:auto;color:var(--muted);font-weight:400;font-size:18px}
+details.rule[open] summary::after{content:"–"}
+details.rule dl{margin:0 0 12px;display:grid;grid-template-columns:74px 1fr;gap:5px 10px;font-size:13px;line-height:1.5}
+details.rule dt{color:var(--muted)}
+details.rule dd{margin:0}
+.rlink{font-size:12px;color:var(--muted);text-decoration:none;border-bottom:1px dotted #bdb8aa}
+.rlink:hover{color:var(--ink)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:820px){.cols{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h3{margin:0 0 8px;font-size:15px}
+.card ul{margin:0;padding-left:18px;font-size:13.5px}
+.card li{margin:4px 0}
+.parked-list{display:grid;gap:8px}
+.parked{display:flex;gap:10px;font-size:13.5px;line-height:1.5}
+.parked b{font-weight:600}
+.parked .why{color:var(--muted)}
+
+/* footer */
+footer{margin-top:36px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;line-height:1.75}
+footer a{color:var(--muted)}
+
+/* modal */
+.backdrop{position:fixed;inset:0;z-index:100;background:rgba(20,18,12,.45);display:flex;align-items:center;justify-content:center;
+  padding:20px;backdrop-filter:blur(3px)}
+.backdrop[hidden]{display:none}
+.modal{position:relative;background:#fff;border-radius:20px;max-width:580px;width:100%;max-height:calc(100vh - 40px);
+  overflow:auto;padding:26px 28px 24px;box-shadow:0 30px 80px rgba(0,0,0,.3)}
+.modal .x{position:absolute;top:14px;right:14px;border:0;background:#F1EFE8;width:34px;height:34px;border-radius:50%;
+  font-size:20px;line-height:1;cursor:pointer;color:#555}
+.modal .x:hover{background:#E6E3DA}
+.m-eyebrow{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.04em}
+.modal h2{margin:6px 0 10px;font-size:24px;line-height:1.25}
+.m-full{font-size:15px;color:#33333a;background:#FAF9F5;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0 0;line-height:1.55}
+.m-section{margin-top:16px}
+.m-section h3{font-size:12px;letter-spacing:.06em;color:var(--muted);margin:0 0 6px;font-weight:700}
+.m-section ul{margin:0;padding-left:18px;font-size:14px}
+.m-section li{margin:3px 0}
+.m-status{margin-top:14px;font-size:13px;color:var(--muted);line-height:1.55;background:#FAF9F5;border-radius:10px;padding:10px 12px}
+.m-actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:#fff;border-radius:11px;padding:10px 16px;font-size:14px;cursor:pointer;
+  text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:6px;line-height:1.2}
+.btn:hover{border-color:#bdb8aa}
+.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.primary:hover{background:#000}
+.btn.toggled{background:#E4F3EA;border-color:#B9D6C4;color:#176c47}
+.btn[hidden]{display:none}
+
+@media(max-width:640px){
+  .wrap{padding:0 16px 50px}
+  h1{font-size:34px}
+  .lede{font-size:14px}
+  .stats{gap:16px}
+  .stat b{font-size:21px}
+  .day{min-height:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="hero-top">
+      <div>
+        <div class="eyebrow">Tony · Reddit 发帖计划</div>
+        <h1>Reddit 发帖日历</h1>
+        <p class="lede">2026-12-28 → 2027-01-17 · 三周 19 篇 · 一天最多 1 帖 · 点任意一天看详情</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="statTotal">19</b><span>篇帖子</span></div>
+        <div class="stat"><b id="statDone">0</b><span>已发（本机记录）</span></div>
+        <div class="stat"><b id="statCount">–</b><span id="statCountLabel">距开跑</span></div>
+      </div>
+    </div>
+    <div class="legend">
+      <span class="lg"><i class="dot owt"></i>OWT</span>
+      <span class="lg"><i class="dot kbd"></i>KBD</span>
+      <span class="lg"><i class="dot cohdl"></i>CoHDL</span>
+      <span class="lg"><i class="dot conol"></i>Conol</span>
+      <span class="lg-sep">|</span>
+      <span class="lg"><span class="chip show">Showcase Sunday</span> 周日固定 r/VibeCodeDevs</span>
+      <span class="lg-sep">|</span>
+      <span class="lg">发帖时段默认 北京时间 21:00–23:00</span>
+    </div>
+  </header>
+
+  <div class="toolbar" id="toolbar">
+    <div class="trow">
+      <div class="tabs" id="weekTabs" role="tablist" aria-label="周">
+        <button class="tab active" data-week="all" role="tab">全部</button>
+        <button class="tab" data-week="1" role="tab">第 1 周</button>
+        <button class="tab" data-week="2" role="tab">第 2 周</button>
+        <button class="tab" data-week="3" role="tab">第 3 周</button>
+      </div>
+      <div class="search"><input id="q" type="search" placeholder="搜板块、帖子、关键词…" aria-label="搜索"></div>
+      <select id="statusSel" aria-label="按状态筛选">
+        <option value="all">全部状态</option>
+      </select>
+      <button class="resetbtn" id="resetBtn" type="button">重置筛选</button>
+    </div>
+    <div class="trow">
+      <div class="fchips" id="productChips"></div>
+      <label class="hideblank"><input type="checkbox" id="hideBlank"> 隐藏留白</label>
+    </div>
+  </div>
+
+  <section class="prep" aria-labelledby="prepTitle">
+    <div class="prep-title" id="prepTitle"><span class="prep-tag">12-26 – 12-27</span>周末先办</div>
+    <ul id="prepList"></ul>
+  </section>
+
+  <main id="weeks"></main>
+
+  <section class="rules" aria-labelledby="rulesTitle">
+    <div class="sec-head">
+      <h2 id="rulesTitle">板块注意事项速查</h2>
+      <span class="hint">版规核对 2026-12-25 · 发前以现场版规为准 · 点开看详情</span>
+    </div>
+    <div class="rule-grid" id="ruleGrid"></div>
+  </section>
+
+  <section class="notes-extra" aria-labelledby="extraTitle">
+    <div class="sec-head">
+      <h2 id="extraTitle">发前再看两眼</h2>
+    </div>
+    <div class="cols">
+      <div class="card">
+        <h3>版名核对（容易进错版）</h3>
+        <ul id="namecheckList"></ul>
+      </div>
+      <div class="card">
+        <h3>两条保险</h3>
+        <ul id="insuranceList"></ul>
+      </div>
+    </div>
+    <details class="card" style="margin-top:16px">
+      <summary style="cursor:pointer;font-weight:600;font-size:15px">暂不排的帖子（7）</summary>
+      <div class="parked-list" id="parkedList" style="margin-top:10px"></div>
+    </details>
+  </section>
+
+  <footer>
+    数据来自 Conol 笔记
+    <a href="https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/woroylxdfnqsj3b7yvcyjuio" target="_blank" rel="noopener">《Reddit 发帖市场日历》</a>（2026-12-25 版）。
+    日历里的状态：定稿 / 补图 / 无标记 / 新稿 / 门槛 / 留白。「已发」标记只存在你这台设备的浏览器里，不会上传。
+  </footer>
+</div>
+
+<div class="backdrop" id="backdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <button class="x" id="modalClose" aria-label="关闭">×</button>
+    <div class="m-eyebrow" id="mEyebrow"></div>
+    <h2 id="mTitle"></h2>
+    <div class="chips" id="mChips"></div>
+    <p class="m-full" id="mFull"></p>
+    <div class="m-section">
+      <h3>当天注意</h3>
+      <ul id="mNotes"></ul>
+    </div>
+    <div class="m-status" id="mStatus"></div>
+    <div class="m-actions">
+      <a class="btn primary" id="mLink" target="_blank" rel="noopener">在 Conol 看原稿 ↗</a>
+      <button class="btn" id="mDone" type="button">标记为已发</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const DATA = {"days": [{"date": "2026-12-28", "md": "12-28", "dow": "周一", "week": 1, "sub": "r/DIYElectronics", "product": "KBD", "status": "补图", "showcase": false, "notes": ["先删 3 处「电容触摸板」", "图文帖，不发视频"], "title": "OpenMicroKbd：兼容 Codex Micro的开源宏键盘，13 个键帽就是 13 个会话的状态灯", "short": "OpenMicroKbd 宏键盘", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/sjmwatkmjs68g7sht7duw6qt"}, {"date": "2026-12-29", "md": "12-29", "dow": "周二", "week": 1, "sub": "r/ai_tools", "product": "OWT", "status": "定稿", "showcase": false, "notes": ["flair：Dev showcase", "标题未定，须披露"], "title": "OWT（草稿标题只有「OWT——」，发前定标题）", "short": "OWT 工具帖（标题待定）", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/ddkgo4t4r4n7tmx259qhnlzr"}, {"date": "2026-12-30", "md": "12-30", "dow": "周三", "week": 1, "sub": "r/AgentsOfAI", "product": "Conol", "status": "无标记", "showcase": false, "notes": ["链接放评论区", "正文写详细说明"], "title": "给 Conol配了台云电脑跑Claude Code，我只看 diff就行了", "short": "给 Conol 配台云电脑，只看 diff", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/dvpwdqbaah2rvw35mij3bp4b"}, {"date": "2026-12-31", "md": "12-31", "dow": "周四", "week": 1, "sub": "r/buildinpublic", "product": "OWT", "status": "补图", "showcase": false, "notes": ["必须是过程帖", "注明工具免费/付费"], "title": "OWT 从一块 2.16 寸状态屏，到一台给Agent用的对讲机", "short": "从 2.16 寸状态屏到对讲机", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/yfua1xcqosqk0d8jickoiuwo"}, {"date": "2027-01-01", "md": "01-01", "dow": "周五", "week": 1, "sub": "r/opensource", "product": "KBD", "status": "定稿", "showcase": false, "notes": ["Tag：Promotional", "删触摸板 · 改「宏键盘」"], "title": "我做了一把成本不到40美金，Codex能直接识别的开源宏建盘，同样支持Claude Code、Conol等多个的agent", "short": "不到 40 美金的开源宏键盘", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/kfzwhhyrb9tv6za8wtl9aatu"}, {"date": "2027-01-02", "md": "01-02", "dow": "周六", "week": 1, "sub": "r/SideProject", "product": "OWT", "status": "补图", "showcase": false, "notes": ["版规未整理，发前先读", "链接放哪按版规"], "title": "OWT：一台开源对讲机，按住侧键就能给电脑上的 Agent 派活", "short": "按住侧键给 Agent 派活", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/nllg1dz25g7kv35kd0odnlgq"}, {"date": "2027-01-03", "md": "01-03", "dow": "周日", "week": 1, "sub": "r/VibeCodeDevs", "product": "Conol", "status": "无标记", "showcase": true, "notes": ["Showcase Sunday", "≤4 段，挂对标签"], "title": "Conol—换台电脑也不影响我之前写的代码", "short": "换台电脑，代码还在", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/qpkp0lzuzmgarle4lrrg2h1q"}, {"date": "2027-01-04", "md": "01-04", "dow": "周一", "week": 2, "sub": "r/coolgithubprojects", "product": "OWT", "status": "补图", "showcase": false, "notes": ["必须披露关联", "只分享，不推销"], "title": "OWT：一台对讲机，频道里是 255个Agent会话", "short": "一台对讲机，255 个 Session", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/sj077ytq0opbbmfc44aggl7r"}, {"date": "2027-01-05", "md": "01-05", "dow": "周二", "week": 2, "sub": "r/macro_pads", "product": "KBD", "status": "新稿", "showcase": false, "notes": ["写清 BOM · 选对 flair", "不能只发图"], "title": "KBD 新稿：OpenMicroKbd（macropad）", "short": "KBD 新稿 · macropad", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/g9pusui3gmp69n4itu17d4dd"}, {"date": "2027-01-06", "md": "01-06", "dow": "周三", "week": 2, "sub": "r/Compilers", "product": "CoHDL", "status": "新稿", "showcase": false, "notes": ["类型系统 · 结构化报错", "不要写成营销"], "title": "CoHDL 新稿：编译器实现角度", "short": "CoHDL 新稿 · Compilers", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/qzv3csb54csirynv0x3v099o"}, {"date": "2027-01-07", "md": "01-07", "dow": "周四", "week": 2, "sub": "r/AgentsOfAI", "product": "OWT", "status": "补图", "showcase": false, "notes": ["链接放评论区", "正文要写详细"], "title": "Session 即频道：OWT怎么用一台对讲机同时管 255 个Agent 会话", "short": "Session 即频道", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/fqz0lqejnarv79t3ancqafp1"}, {"date": "2027-01-08", "md": "01-08", "dow": "周五", "week": 2, "sub": "r/indiehackers", "product": "KBD", "status": "新稿", "showcase": false, "notes": ["SHOW IH · 求拍砖", "每号每产品 1 次"], "title": "KBD 新稿：OpenMicroKbd（SHOW IH）", "short": "KBD 新稿 · SHOW IH", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/lp5hqdm6huvl6maojlicbwjq"}, {"date": "2027-01-09", "md": "01-09", "dow": "周六", "week": 2, "sub": "r/AI_Agents", "product": "Conol", "status": "门槛", "showcase": false, "notes": ["需 ≥9 条非推广评论", "未达标挪 01-16"], "title": "设完目标我就关了页面，第二天回来 agent 还在干活", "short": "设完目标就关了页面", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/stgdaohfkt9asyefd9y9uebo"}, {"date": "2027-01-10", "md": "01-10", "dow": "周日", "week": 2, "sub": "r/VibeCodeDevs", "product": "OWT", "status": "补图", "showcase": true, "notes": ["Showcase Sunday", "长复盘可 >4 段"], "title": "Agent 画得了原理图、写得了固件，但判断不了屏幕亮不亮：OWT 的 5 周 Vibe Coding 记录", "short": "5 周 Vibe Coding 复盘", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/hcfq6b0mewxbfybp9jslcymj"}, {"date": "2027-01-11", "md": "01-11", "dow": "周一", "week": 3, "sub": "r/foss", "product": "CoHDL", "status": "新稿", "showcase": false, "notes": ["FOSS 许可 · 30 天不重发", "不能只贴链接"], "title": "CoHDL 新稿：r/foss", "short": "CoHDL 新稿 · r/foss", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/puznbna5xenjn0zvheeyja42"}, {"date": "2027-01-12", "md": "01-12", "dow": "周二", "week": 3, "sub": "r/cyberDeck", "product": "OWT", "status": "新稿", "showcase": false, "notes": ["DIY 硬件视角", "开头写 Disclosure"], "title": "OWT 新稿：DIY 硬件视角", "short": "OWT 新稿 · cyberDeck", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/gl0dsn3ecuy7pwu86djshbgs"}, {"date": "2027-01-13", "md": "01-13", "dow": "周三", "week": 3, "sub": "r/functionalprints", "product": "KBD", "status": "新稿", "showcase": false, "notes": ["先说明用了 AI", "不卖 · 禁 X/FB/IG"], "title": "KBD 新稿：functional prints", "short": "KBD 新稿 · functionalprints", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/kywp7ddeq948w5dsgjiz6gcv"}, {"date": "2027-01-14", "md": "01-14", "dow": "周四", "week": 3, "sub": "r/madeinrust", "product": "CoHDL", "status": "新稿", "showcase": false, "notes": ["必须 Rust", "给能看懂的演示"], "title": "CoHDL 新稿：Rust 编译器", "short": "CoHDL 新稿 · madeinrust", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/c85qdgy2iytwfkl9borbs75u"}, {"date": "2027-01-15", "md": "01-15", "dow": "周五", "week": 3, "sub": "r/functionalprint", "product": "OWT", "status": "新稿", "showcase": false, "notes": ["必须有功能", "不贴销售链接"], "title": "OWT 新稿：3D 打印外壳 / 零件", "short": "OWT 新稿 · functionalprint", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/m61msh5n6phh29uktysl0tmu"}, {"date": "2027-01-16", "md": "01-16", "dow": "周六", "week": 3, "sub": "留白", "product": "", "status": "留白", "showcase": false, "notes": ["备选 r/vibecoding", "或 01-09 挪期"], "title": "留白", "short": "", "url": ""}, {"date": "2027-01-17", "md": "01-17", "dow": "周日", "week": 3, "sub": "留白", "product": "", "status": "留白", "showcase": false, "notes": ["无 Showcase 稿", "可回评论、补稿"], "title": "留白", "short": "", "url": ""}], "weeks": [{"n": 1, "range": "12-28 – 01-03", "summary": "OWT 3 · KBD 2 · Conol 2"}, {"n": 2, "range": "01-04 – 01-10", "summary": "OWT 3 · KBD 2 · CoHDL 1 · Conol 1"}, {"n": 3, "range": "01-11 – 01-17", "summary": "CoHDL 2 · OWT 2 · KBD 1 · 留白 2"}], "prep": ["改 KBD 两篇：r/DIYElectronics 删 3 处「电容触摸板」；r/opensource 删「PCB 铜箔做的电容触摸板」，「宏建盘」两处改「宏键盘」", "补图：r/DIYElectronics、r/buildinpublic、r/SideProject", "给 r/ai_tools 定标题（草稿只有「OWT——」）", "读一遍 r/SideProject 的社区规则（笔记里还没整理）"], "rules": [{"sub": "r/DIYElectronics", "product": "KBD", "promote": "可以，但不能推店铺/商品/众筹", "links": "正文可放 GitHub", "flair": "笔记没写", "hard": "通常不收视频；不要跨版刷同一问题；禁机器人 spam", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/sjmwatkmjs68g7sht7duw6qt"}, {"sub": "r/ai_tools", "product": "OWT", "promote": "可以，须公开关联", "links": "正文可", "flair": "选 Dev showcase", "hard": "内容要直接关于 AI 工具/工作流；避免过度发帖；要真实经历", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/ddkgo4t4r4n7tmx259qhnlzr"}, {"sub": "r/AgentsOfAI", "product": "OWT、Conol", "promote": "可以，正文须详细说明", "links": "评论区", "flair": "笔记没写", "hard": "必须直接关于 AI Agent；禁 AI slop、不重复发同一链接；注明原作者；先搜索再发", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/dvpwdqbaah2rvw35mij3bp4b"}, {"sub": "r/buildinpublic", "product": "OWT", "promote": "可以，但必须是过程帖", "links": "正文可", "flair": "笔记没写", "hard": "讲进展、教训、求反馈；工具注明免费/付费/affiliate；只宣传不介绍过程会被拒", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/yfua1xcqosqk0d8jickoiuwo"}, {"sub": "r/opensource", "product": "KBD", "promote": "可以，Tag 用 Promotional", "links": "正文要有源文件直链", "flair": "Promotional", "hard": "OSI 开源许可；写清项目名、许可、功能、与同类对比；每个项目只发一条", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/kfzwhhyrb9tv6za8wtl9aatu"}, {"sub": "r/SideProject", "product": "OWT", "promote": "版规未整理", "links": "发前按版规", "flair": "发前按版规", "hard": "先读社区规则", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/nllg1dz25g7kv35kd0odnlgq"}, {"sub": "r/VibeCodeDevs", "product": "OWT、Conol", "promote": "可以，须有教育/复盘内容", "links": "正文放仓库链接或 demo", "flair": "展示帖挂 Showcase Sunday", "hard": "周日展示日；一般 ≤4 段（复盘可长）；至少仓库链接/在线 demo/带说明截图/踩坑经验之一；「以推广为目的的账号」不受欢迎；别贴 AI 生成文字", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/qpkp0lzuzmgarle4lrrg2h1q"}, {"sub": "r/coolgithubprojects", "product": "OWT", "promote": "可以，须披露关联；只分享不推销", "links": "正文可", "flair": "笔记没写", "hard": "必须直接关于 GitHub 项目；不推广公司/产品/课程/社媒；AI 内容允许", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/sj077ytq0opbbmfc44aggl7r"}, {"sub": "r/macro_pads", "product": "KBD", "promote": "可以，必须打推广类 flair", "links": "正文带细节", "flair": "必须选对", "hard": "必须专讲 macropad，写清单片机、软件、零件；不能只发图/视频；6,641 人", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/g9pusui3gmp69n4itu17d4dd"}, {"sub": "r/Compilers", "product": "CoHDL", "promote": "内部整理：不收产品营销", "links": "—", "flair": "笔记没写", "hard": "要编译器实现的技术讨论，有具体目标平台和可检验结果；不要泛泛「我做了个编译器」", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/qzv3csb54csirynv0x3v099o"}, {"sub": "r/indiehackers", "product": "KBD", "promote": "每号每产品 1 次，求反馈非广告", "links": "—", "flair": "SHOW IH", "hard": "用掉这次没有第二次；伪装成创业故事的广告会被删；196,555 人", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/lp5hqdm6huvl6maojlicbwjq"}, {"sub": "r/AI_Agents", "product": "Conol", "promote": "可以，≤1/10 的帖子/评论", "links": "评论区；项目展示走每周项目展示帖", "flair": "笔记没写", "hard": "先活跃再发帖；禁 spam（永封）；禁低质量、纯引流", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/aitk5i5yh2fxdsiotormkcew"}, {"sub": "r/foss", "product": "CoHDL", "promote": "必须是自由/开源软件", "links": "正文可", "flair": "笔记没写", "hard": "只收 FOSS；30 天内不重复发同一项目；不能只贴链接", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/puznbna5xenjn0zvheeyja42"}, {"sub": "r/cyberDeck", "product": "OWT", "promote": "允许", "links": "—", "flair": "笔记没写", "hard": "必须 DIY 硬件（不严格是 cyberdeck 也能发）；无 AI 限制；17.1 万人", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/gl0dsn3ecuy7pwu86djshbgs"}, {"sub": "r/functionalprints", "product": "KBD", "promote": "有条件：不能只是推广号", "links": "正文可", "flair": "笔记没写", "hard": "说清「功能」；用了 AI 必须事先说明；不卖、不发 Kickstarter；禁 X/FB/IG 链接；49,923 人", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/kywp7ddeq948w5dsgjiz6gcv"}, {"sub": "r/madeinrust", "product": "CoHDL", "promote": "内部整理：非 Rust 不发", "links": "—", "flair": "笔记没写", "hard": "必须是 Rust 项目，给读者能直接看懂的结果或演示；不能只贴链接", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/c85qdgy2iytwfkl9borbs75u"}, {"sub": "r/functionalprint", "product": "OWT", "promote": "留了口子：平时参与即可分享", "links": "正文可", "flair": "笔记没写", "hard": "只发有功能的东西（玩具、装饰容器、首饰、灯会删）；不贴销售/众筹/拍卖链接；提问/新闻会被删；630,572 人", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/m61msh5n6phh29uktysl0tmu"}, {"sub": "r/vibecoding", "product": "OWT、Conol", "promote": "可以，须有教育内容（工具、流程、见解）", "links": "正文可", "flair": "笔记没写", "hard": "要本版 10 karma；工具类要版主批准；禁纯 AI 垃圾；禁软性推销", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/l2ewbpc0pe6da2c8zsy95v2i"}, {"sub": "r/AI_Developers", "product": "Conol", "promote": "可以，须披露关系", "links": "正文可", "flair": "笔记没写", "hard": "两篇稿的状态对不上（见「暂不排」）；机器人发帖须标记；「我刚发现」式虚假宣传永封", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/p1g03ru6i4niqgk2lkj92whq"}, {"sub": "r/LLMDevs", "product": "", "promote": "商业推广基本禁止", "links": "—", "flair": "—", "hard": "广告须免费版与付费版功能完全一致（或 FOSS＋版主批准）；伪装营销永封", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/scqkh28gpi5nznqj543pokz1"}], "namechecks": ["笔记里写的 r/AgentOfAI → 实际要发 <b>r/AgentsOfAI</b>", "笔记里写的 r/VibCodeDevs → 实际要发 <b>r/VibeCodeDevs</b>", "r/Vibecoding 与 r/vibecoding 两种拼法 → 大概率同一个版，发前在地址栏确认落点", "r/functionalprints（约 5 万人）和 r/functionalprint（约 63 万人）→ <b>两个不同的版</b>"], "insurance": ["哪天稿没改好、图没补，就空着，不拿次一等的稿顶上；不顺延，不补发。", "同一板块被删一次 → 这个版停 7 天再看；被删两次 → 这个版先放下。", "连续三周每天发自己的项目，是反垃圾系统最敏感的形状（r/VibeCodeDevs 版规原话：以推广为目的的账号不受欢迎）。看到某天帖子被踩到 0、没人回，就把下一周先缓一缓，拿那几天去别人的帖子里正常回评论。"], "parked": [{"name": "OWT · r/vibecoding", "why": "要本版 10 karma；稿里还有三处「待补」：分工、遇到的问题、验证 → 两条都补上，插最近一个空档"}, {"name": "Conol · r/Vibecoding", "why": "要本版 10 karma → 达标后插空档"}, {"name": "Conol · r/AI_Developers（补图）", "why": "同一板块旧笔记挂「暂缓」，这篇今天更新成「补图」，状态对不上 → 确认哪篇算数"}, {"name": "KBD+CoHDL · r/AI_Developers（暂缓）", "why": "笔记挂「暂缓」；这个版还有一篇 Conol，谁先待定 → 等确认"}, {"name": "Lan 的 OWT 测评 · r/AIToolBench", "why": "这次只用 Tony 的号；r/AIToolBench 还没整理版规 → 要发先查版规、换号"}, {"name": "Tony 的 KBD+OWT · r/AIToolBench", "why": "没有版规笔记 → 先查版规"}, {"name": "Conol · r/LLMDevs", "why": "版规第 5 条：广告要求「免费版功能与付费版完全一致」→ Conol 有付费功能；第 10 条伪装营销永封 → 不发；只在版里做纯讨论"}]};
+
+const STATUS_CLASS = {"定稿":"s-done","补图":"s-img","无标记":"s-none","新稿":"s-new","门槛":"s-gate","留白":"s-blank"};
+const STATUS_DEF = {
+  "定稿":"笔记标题带对勾，正文可发。",
+  "补图":"正文可发，图还差。",
+  "无标记":"还没看到确认标记，发前照宣发笔记的「交付前自检」过一遍。",
+  "新稿":"还没写。",
+  "门槛":"满足条件才发。",
+  "留白":"不发帖。"
+};
+const PROD_CLASS = {"OWT":"p-OWT","KBD":"p-KBD","CoHDL":"p-CoHDL","Conol":"p-Conol"};
+
+const DONE_KEY = "rcal-done-v1", PREP_KEY = "rcal-prep-v1";
+function load(k){ try { return JSON.parse(localStorage.getItem(k) || "{}"); } catch(e){ return {}; } }
+function save(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+let doneMap = load(DONE_KEY);
+let prepMap = load(PREP_KEY);
+
+let state = { week:"all", product:"all", status:"all", q:"", hideBlank:false };
+let currentDay = null;
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function todayStr(){
+  const d = new Date();
+  const p = n => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`;
+}
+const TODAY = todayStr();
+
+function chipsHTML(d){
+  let out = "";
+  if (d.product) out += `<span class="chip ${PROD_CLASS[d.product] || ""}">${esc(d.product)}</span>`;
+  if (d.status) out += `<span class="chip ${STATUS_CLASS[d.status] || ""}">${esc(d.status)}</span>`;
+  if (d.showcase) out += `<span class="chip show">Showcase Sunday</span>`;
+  if (d.date === TODAY) out += `<span class="chip today">今天</span>`;
+  return out;
+}
+
+function matches(d){
+  if (state.week !== "all" && String(d.week) !== state.week) return false;
+  if (state.product !== "all" && d.product !== state.product) return false;
+  if (state.status !== "all" && d.status !== state.status) return false;
+  if (state.hideBlank && d.status === "留白") return false;
+  if (state.q){
+    const hay = [d.sub, d.title, d.short, d.product, d.status, d.dow, d.md, ...(d.notes||[])].join(" ").toLowerCase();
+    if (!hay.includes(state.q.toLowerCase())) return false;
+  }
+  return true;
+}
+
+function cardHTML(d){
+  const cls = ["day"];
+  if (d.status === "留白") cls.push("blank");
+  if (d.showcase) cls.push("showcase");
+  if (doneMap[d.date]) cls.push("done");
+  const sub = d.status === "留白" ? "留白" : d.sub;
+  const ttl = d.status === "留白" ? "" : (d.short || d.title);
+  const notes = (d.notes || []).map(n => `<div>${esc(n)}</div>`).join("");
+  return `<article class="${cls.join(" ")}" data-date="${d.date}" tabindex="0" role="button" aria-label="${esc(d.date + " " + d.dow + " " + (sub || ""))}">
+    <div class="day-head">
+      <span class="date">${esc(d.md)}</span>
+      <span class="head-right"><span class="dow">${esc(d.dow)}</span><span class="check" aria-hidden="true">✓</span></span>
+    </div>
+    <div class="sub">${esc(sub)}</div>
+    <div class="chips">${chipsHTML(d)}</div>
+    ${ttl ? `<div class="ttl">${esc(ttl)}</div>` : ""}
+    <div class="notes">${notes}</div>
+  </article>`;
+}
+
+function render(){
+  const weeks = $("#weeks");
+  let html = "";
+  for (const w of DATA.weeks){
+    const all = DATA.days.filter(d => d.week === w.n);
+    const vis = all.filter(matches);
+    if (!vis.length) continue;
+    const count = vis.length === all.length ? "" : `<span class="week-count">显示 ${vis.length} / ${all.length}</span>`;
+    html += `<section class="week">
+      <div class="week-head">
+        <h2>第 ${w.n} 周</h2>
+        <span class="week-range">${esc(w.range)}</span>
+        <span class="week-sum">${esc(w.summary)}</span>
+        ${count}
+      </div>
+      <div class="grid">${vis.map(cardHTML).join("")}</div>
+    </section>`;
+  }
+  if (!html) html = `<div class="card" style="margin-top:10px">没有符合条件的帖子。点右上角「重置筛选」看全部。</div>`;
+  weeks.innerHTML = html;
+  updateStats();
+}
+
+function updateStats(){
+  const posts = DATA.days.filter(d => d.status !== "留白");
+  $("#statTotal").textContent = posts.length;
+  $("#statDone").textContent = posts.filter(d => doneMap[d.date]).length;
+
+  const now = new Date(); now.setHours(0,0,0,0);
+  const start = new Date(2026, 11, 28), end = new Date(2027, 0, 17);
+  const toStart = Math.round((start - now) / 86400000);
+  const el = $("#statCount"), lbl = $("#statCountLabel");
+  if (toStart > 0){ el.textContent = toStart; lbl.textContent = "天后开跑"; }
+  else if (now <= end){
+    const day = Math.floor((now - start) / 86400000) + 1;
+    el.textContent = day; lbl.textContent = "第几天";
+  } else { el.textContent = "—"; lbl.textContent = "已结束"; }
+}
+
+function buildProductChips(){
+  const posts = DATA.days.filter(d => d.status !== "留白");
+  const prods = ["OWT","KBD","CoHDL","Conol"];
+  let html = `<button class="fchip active" data-product="all">全部 <span class="cnt">${posts.length}</span></button>`;
+  for (const p of prods){
+    const n = posts.filter(d => d.product === p).length;
+    html += `<button class="fchip ${PROD_CLASS[p]}" data-product="${p}">${p} <span class="cnt">${n}</span></button>`;
+  }
+  $("#productChips").innerHTML = html;
+}
+
+function buildStatusSelect(){
+  const sel = $("#statusSel");
+  const order = ["定稿","补图","无标记","新稿","门槛","留白"];
+  const counts = {};
+  DATA.days.forEach(d => counts[d.status] = (counts[d.status] || 0) + 1);
+  for (const s of order){
+    if (!counts[s]) continue;
+    const o = document.createElement("option");
+    o.value = s; o.textContent = `${s}（${counts[s]}）`;
+    sel.appendChild(o);
+  }
+}
+
+function buildPrep(){
+  const ul = $("#prepList");
+  ul.innerHTML = DATA.prep.map((t, i) => {
+    const checked = !!prepMap[i];
+    return `<li><label><input type="checkbox" data-i="${i}" ${checked ? "checked" : ""}><span class="${checked ? "done" : ""}">${esc(t)}</span></label></li>`;
+  }).join("");
+  ul.querySelectorAll("input").forEach(cb => {
+    cb.addEventListener("change", () => {
+      const i = cb.dataset.i;
+      prepMap[i] = cb.checked ? 1 : 0;
+      if (!cb.checked) delete prepMap[i];
+      save(PREP_KEY, prepMap);
+      const span = cb.nextElementSibling;
+      span.classList.toggle("done", cb.checked);
+    });
+  });
+}
+
+function buildRules(){
+  const grid = $("#ruleGrid");
+  grid.innerHTML = DATA.rules.map(r => `
+    <details class="rule">
+      <summary>
+        <span>${esc(r.sub)}</span>
+        ${r.product ? `<span class="chip ${PROD_CLASS[r.product.split("、")[0]] || ""}">${esc(r.product)}</span>` : ""}
+      </summary>
+      <dl>
+        <dt>自我推广</dt><dd>${esc(r.promote)}</dd>
+        <dt>链接放哪</dt><dd>${esc(r.links)}</dd>
+        <dt>Flair</dt><dd>${esc(r.flair)}</dd>
+        <dt>硬规矩</dt><dd>${esc(r.hard)}</dd>
+      </dl>
+      ${r.url ? `<div style="padding-bottom:12px"><a class="rlink" href="${r.url}" target="_blank" rel="noopener">版规笔记 ↗</a></div>` : ""}
+    </details>`).join("");
+}
+
+function buildExtras(){
+  $("#namecheckList").innerHTML = DATA.namechecks.map(n => `<li>${n}</li>`).join("");
+  $("#insuranceList").innerHTML = DATA.insurance.map(n => `<li>${esc(n)}</li>`).join("");
+  $("#parkedList").innerHTML = DATA.parked.map(p => `<div class="parked"><div><b>${esc(p.name)}</b><br><span class="why">${esc(p.why)}</span></div></div>`).join("");
+}
+
+function openModal(date){
+  const d = DATA.days.find(x => x.date === date);
+  if (!d) return;
+  currentDay = d;
+  $("#mEyebrow").textContent = `第 ${d.week} 周 · ${d.dow} · ${d.date}`;
+  $("#mTitle").textContent = d.status === "留白" ? "留白" : d.sub;
+  $("#mChips").innerHTML = chipsHTML(d);
+  $("#mFull").textContent = d.status === "留白" ? "这一天不发帖。" : d.title;
+  $("#mNotes").innerHTML = (d.notes || []).map(n => `<li>${esc(n)}</li>`).join("") || "<li>没有额外注意事项。</li>";
+  $("#mStatus").textContent = `状态：${d.status} — ${STATUS_DEF[d.status] || ""}`;
+  const link = $("#mLink");
+  if (d.url){ link.href = d.url; link.hidden = false; } else { link.hidden = true; }
+  const btn = $("#mDone");
+  if (d.status === "留白"){ btn.hidden = true; }
+  else {
+    btn.hidden = false;
+    const isDone = !!doneMap[d.date];
+    btn.textContent = isDone ? "已发 ✓（点一下取消）" : "标记为已发";
+    btn.classList.toggle("toggled", isDone);
+  }
+  $("#backdrop").hidden = false;
+  document.body.classList.add("modal-open");
+  $("#modalClose").focus();
+}
+
+function closeModal(){
+  $("#backdrop").hidden = true;
+  document.body.classList.remove("modal-open");
+  currentDay = null;
+}
+
+function toggleDone(date){
+  if (doneMap[date]) delete doneMap[date]; else doneMap[date] = 1;
+  save(DONE_KEY, doneMap);
+  render();
+  if (currentDay && currentDay.date === date){
+    const btn = $("#mDone");
+    const isDone = !!doneMap[date];
+    btn.textContent = isDone ? "已发 ✓（点一下取消）" : "标记为已发";
+    btn.classList.toggle("toggled", isDone);
+  }
+}
+
+/* events */
+$("#weekTabs").addEventListener("click", e => {
+  const b = e.target.closest(".tab"); if (!b) return;
+  state.week = b.dataset.week;
+  document.querySelectorAll("#weekTabs .tab").forEach(t => t.classList.toggle("active", t === b));
+  render();
+});
+$("#productChips").addEventListener("click", e => {
+  const b = e.target.closest(".fchip"); if (!b) return;
+  state.product = b.dataset.product;
+  document.querySelectorAll("#productChips .fchip").forEach(c => c.classList.toggle("active", c === b));
+  render();
+});
+$("#statusSel").addEventListener("change", e => { state.status = e.target.value; render(); });
+$("#q").addEventListener("input", e => { state.q = e.target.value.trim(); render(); });
+$("#hideBlank").addEventListener("change", e => { state.hideBlank = e.target.checked; render(); });
+$("#resetBtn").addEventListener("click", () => {
+  state = { week:"all", product:"all", status:"all", q:"", hideBlank:false };
+  document.querySelectorAll("#weekTabs .tab").forEach((t,i) => t.classList.toggle("active", i === 0));
+  document.querySelectorAll("#productChips .fchip").forEach((c,i) => c.classList.toggle("active", i === 0));
+  $("#statusSel").value = "all";
+  $("#q").value = "";
+  $("#hideBlank").checked = false;
+  render();
+});
+$("#weeks").addEventListener("click", e => {
+  const c = e.target.closest(".day"); if (!c) return;
+  openModal(c.dataset.date);
+});
+$("#weeks").addEventListener("keydown", e => {
+  if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("day")){
+    e.preventDefault(); openModal(e.target.dataset.date);
+  }
+});
+$("#modalClose").addEventListener("click", closeModal);
+$("#backdrop").addEventListener("click", e => { if (e.target === $("#backdrop")) closeModal(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#backdrop").hidden) closeModal(); });
+$("#mDone").addEventListener("click", () => { if (currentDay) toggleDone(currentDay.date); });
+
+/* init */
+buildProductChips();
+buildStatusSelect();
+buildPrep();
+buildRules();
+buildExtras();
+render();
+(function initDeepLink(){
+  const h = decodeURIComponent(location.hash.replace("#", ""));
+  if (/^\d{4}-\d{2}-\d{2}$/.test(h) && DATA.days.some(d => d.date === h)) openModal(h);
+})();
+</script>
+</body>
+</html>
