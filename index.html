@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Reddit 发帖日历 · 2026-12-28 → 2027-01-17</title>
-<meta name="description" content="Tony 的 Reddit 发帖日历：三周 20 篇，按天排好板块、帖子与注意事项。可筛选、可搜索、可编辑。">
+<title>Reddit 发帖日历 · 2026-12-28 → 2027-02-21</title>
+<meta name="description" content="Tony 的 Reddit 发帖日历：8 周 20 篇，一周同一个项目最多 1 篇，其余留空。可筛选、可搜索、可编辑、可分享协作。">
 <style>
 :root{
   --paper:#F4F2ED; --ink:#1B1B1D; --muted:#6B6B70; --line:#DEDAD1; --card:#FFFFFF;
@@ -40,7 +40,15 @@ h1{font-size:44px;margin:6px 0 8px;letter-spacing:-.01em;line-height:1.08;font-w
 .trow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .trow + .trow{margin-top:10px}
 #editrow[hidden]{display:none}
-.tabs{display:inline-flex;background:#E8E5DC;border-radius:12px;padding:4px;gap:2px}
+#shareRow[hidden]{display:none}
+.editorlabel{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.editorlabel input{width:96px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:12.5px}
+#shareRow{align-items:center}
+#shareOut{flex:1 1 360px;min-width:220px;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:#fff;font-size:12px;color:#3a3a40}
+.share-notice{background:#FFF6CC;border:1px solid #E8D77A;border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:13px;line-height:1.55}
+.share-notice[hidden]{display:none}
+.tabs{display:inline-flex;background:#E8E5DC;border-radius:12px;padding:4px;gap:2px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
 .tab{border:0;background:transparent;padding:8px 14px;border-radius:9px;font-size:14px;color:#4a4a50;cursor:pointer;white-space:nowrap}
 .tab.active{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08);font-weight:600}
 .search{flex:1 1 220px;min-width:180px}
@@ -129,7 +137,7 @@ body.editmode .day{border-color:#c7c1b2}
 .chip.today{background:var(--ink);color:#fff}
 .day.showcase{border-color:#E8C93C;box-shadow:inset 0 0 0 1px #FFE138}
 .day.showcase:hover{box-shadow:inset 0 0 0 1px #FFE138,0 10px 26px rgba(20,18,12,.08)}
-.day.blank{background:transparent;border-style:dashed;color:var(--muted);min-height:150px}
+.day.blank{background:transparent;border-style:dashed;color:var(--muted);min-height:110px}
 .day.blank:hover{transform:none;box-shadow:none;border-color:var(--line)}
 .day.blank .sub{color:#8a8a90;font-weight:600}
 .day.blank .ttl{display:none}
@@ -224,10 +232,10 @@ footer a{color:var(--muted)}
       <div>
         <div class="eyebrow">Tony · Reddit 发帖计划</div>
         <h1>Reddit 发帖日历</h1>
-        <p class="lede" id="lede">2026-12-28 → 2027-01-17 · 三周 20 篇 · 一天最多 1 帖 · 点任意一天看详情</p>
+        <p class="lede" id="lede">2026-12-28 → 2027-02-21 · 8 周 20 篇 · 一周同一项目最多 1 篇 · 一天最多 1 帖 · 点任意一天看详情</p>
       </div>
       <div class="stats">
-        <div class="stat"><b id="statTotal">19</b><span>篇帖子</span></div>
+        <div class="stat"><b id="statTotal">20</b><span>篇帖子</span></div>
         <div class="stat"><b id="statDone">0</b><span>已发（本机记录）</span></div>
         <div class="stat"><b id="statCount">–</b><span id="statCountLabel">距开跑</span></div>
       </div>
@@ -238,6 +246,8 @@ footer a{color:var(--muted)}
       <span class="lg"><i class="dot cohdl"></i>CoHDL</span>
       <span class="lg"><i class="dot conol"></i>Conol</span>
       <span class="lg-sep">|</span>
+      <span class="lg"><b>一周同一项目最多 1 篇</b>（每周 ≤4 篇，其余留空）</span>
+      <span class="lg-sep">|</span>
       <span class="lg"><span class="chip show">Showcase Sunday</span> 周日固定 r/VibeCodeDevs</span>
       <span class="lg-sep">|</span>
       <span class="lg">发帖时段默认 北京时间 21:00–23:00</span>
@@ -246,12 +256,7 @@ footer a{color:var(--muted)}
 
   <div class="toolbar" id="toolbar">
     <div class="trow">
-      <div class="tabs" id="weekTabs" role="tablist" aria-label="周">
-        <button class="tab active" data-week="all" role="tab">全部</button>
-        <button class="tab" data-week="1" role="tab">第 1 周</button>
-        <button class="tab" data-week="2" role="tab">第 2 周</button>
-        <button class="tab" data-week="3" role="tab">第 3 周</button>
-      </div>
+      <div class="tabs" id="weekTabs" role="tablist" aria-label="周"></div>
       <div class="search"><input id="q" type="search" placeholder="搜板块、帖子、关键词…" aria-label="搜索"></div>
       <select id="statusSel" aria-label="按状态筛选">
         <option value="all">全部状态</option>
@@ -261,6 +266,8 @@ footer a{color:var(--muted)}
     </div>
     <div class="trow editrow" id="editrow" hidden>
       <span class="editnote">编辑模式：点任意一天改内容 · 改完自动保存在这台设备</span>
+      <label class="editorlabel">编辑者 <input id="editorName" type="text" placeholder="你的名字" maxlength="20"></label>
+      <button class="ebtn" id="shareBtn" type="button">复制分享链接</button>
       <button class="ebtn" id="expJson" type="button">导出 JSON</button>
       <button class="ebtn" id="impJson" type="button">导入 JSON</button>
       <input type="file" id="impFile" accept="application/json,.json" hidden>
@@ -268,11 +275,17 @@ footer a{color:var(--muted)}
       <button class="ebtn danger" id="resetData" type="button">恢复默认</button>
       <span id="editState">未修改</span>
     </div>
+    <div class="trow editrow" id="shareRow" hidden>
+      <span class="editnote" id="shareHint">分享链接（复制发给老板／同事；对方打开就是这一版，可以直接继续改，改完再把新链接发回来）：</span>
+      <input id="shareOut" type="text" readonly>
+    </div>
     <div class="trow">
       <div class="fchips" id="productChips"></div>
       <label class="hideblank"><input type="checkbox" id="hideBlank"> 隐藏留白</label>
     </div>
   </div>
+
+  <div class="share-notice" id="shareNotice" hidden></div>
 
   <section class="prep" aria-labelledby="prepTitle">
     <div class="prep-title" id="prepTitle"><span class="prep-tag">12-26 – 12-27</span>周末先办</div>
@@ -312,7 +325,10 @@ footer a{color:var(--muted)}
   <footer>
     数据来自 Conol 笔记
     <a href="https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/woroylxdfnqsj3b7yvcyjuio" target="_blank" rel="noopener">《Reddit 发帖市场日历》</a>（2026-12-25 版）。
-    日历里的状态：定稿 / 补图 / 审查 / 门槛 / 待补 / 新稿 / 留白。「已发」勾和编辑改动只存在你这台设备的浏览器里，不会上传；要发布用「✎ 编辑」里的「保存为 HTML」或「导出 JSON」。
+    排期规则：一天最多 1 帖，<b>一周同一个项目最多 1 篇</b>（每周 ≤4 篇，其余留空）。
+    日历里的状态：定稿 / 补图 / 审查 / 门槛 / 待补 / 新稿 / 留白。
+    「已发」勾和编辑改动只存在你这台设备的浏览器里，不会上传；要发布用「✎ 编辑」里的「保存为 HTML」或「导出 JSON」。
+    <b>协作</b>：改完点「复制分享链接」发给老板／同事 —— 对方打开就是这一版，也能点「✎ 编辑」继续改，改完再把新链接发回来（同一时间只让一个人改，免得互相覆盖）。
   </footer>
 </div>
 
@@ -377,18 +393,21 @@ footer a{color:var(--muted)}
         <button class="btn" type="button" id="eCancel">取消</button>
         <button class="btn" type="button" id="eResetDay">恢复这一天的默认</button>
       </div>
-      <div class="form-hint">保存后立刻反映在卡片上，并存进这台设备的浏览器；要发给别人或发布，用工具条的「保存为 HTML」或「导出 JSON」。</div>
+      <div class="form-hint">保存后立刻反映在卡片上，并存进这台设备的浏览器；要发给别人或发布，用工具条的「复制分享链接」「保存为 HTML」或「导出 JSON」。</div>
     </form>
   </div>
 </div>
 
-<script id="app-data" type="application/json">{"version": 2, "days": [{"date": "2026-12-28", "md": "12-28", "dow": "周一", "week": 1, "sub": "r/DIYElectronics", "product": "KBD", "status": "补图", "showcase": false, "notes": ["先删 3 处「电容触摸板」", "图文帖，不发视频", "不贴商品/众筹链接"], "title": "OpenMicroKbd：兼容 Codex Micro的开源宏键盘，13 个键帽就是 13 个会话的状态灯", "short": "OpenMicroKbd 宏键盘", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/sjmwatkmjs68g7sht7duw6qt"}, {"date": "2026-12-29", "md": "12-29", "dow": "周二", "week": 1, "sub": "r/ai_tools", "product": "OWT", "status": "定稿", "showcase": false, "notes": ["flair：Dev showcase", "标题未定（草稿只有「OWT——」）", "须公开关联"], "title": "OWT——（标题待定）", "short": "OWT 工具帖（标题待定）", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/ddkgo4t4r4n7tmx259qhnlzr"}, {"date": "2026-12-30", "md": "12-30", "dow": "周三", "week": 1, "sub": "r/AgentsOfAI", "product": "Conol", "status": "审查", "showcase": false, "notes": ["链接放评论区（conol.ai 挪到评论区）", "正文要写详细说明", "披露作者身份"], "title": "我给 Claude Code 和 Codex 又套了一层 Agent，叫 Conol", "short": "又套一层 Agent，叫 Conol", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/dvpwdqbaah2rvw35mij3bp4b"}, {"date": "2026-12-31", "md": "12-31", "dow": "周四", "week": 1, "sub": "r/buildinpublic", "product": "OWT", "status": "补图", "showcase": false, "notes": ["必须写成过程帖（进展＋教训＋求反馈）", "注明工具免费/付费", "「How to Build a PCB」段还写着（补充）"], "title": "OWT 从一块 2.16 寸状态屏，到一台给Agent用的对讲机", "short": "从 2.16 寸状态屏到对讲机", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/yfua1xcqosqk0d8jickoiuwo"}, {"date": "2027-01-01", "md": "01-01", "dow": "周五", "week": 1, "sub": "r/opensource", "product": "KBD", "status": "定稿", "showcase": false, "notes": ["Tag：Promotional · 每个项目只发一条", "删「铜箔电容触摸板」", "两处「宏建盘」→「宏键盘」"], "title": "我做了一把成本不到40美金，Codex能直接识别的开源宏建盘，同样支持Claude Code、Conol等多个的agent", "short": "不到 40 美金的开源宏键盘", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/kfzwhhyrb9tv6za8wtl9aatu"}, {"date": "2027-01-02", "md": "01-02", "dow": "周六", "week": 1, "sub": "r/SideProject", "product": "OWT", "status": "审查", "showcase": false, "notes": ["版规还没整理，发前先读社区规则", "稿里有 GitHub / 官网 / 网页 Demo 链接，按版规定放正文还是评论区"], "title": "OWT：一台开源对讲机，按住侧键就能给电脑上的 Agent 派活", "short": "按住侧键给 Agent 派活", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/nllg1dz25g7kv35kd0odnlgq"}, {"date": "2027-01-03", "md": "01-03", "dow": "周日", "week": 1, "sub": "r/VibeCodeDevs", "product": "Conol", "status": "审查", "showcase": true, "notes": ["Showcase Sunday 标签", "配图还是占位文字，发前补图", "至少带仓库链接 / demo / 截图 / 踩坑经验；≤4 段（复盘可长）"], "title": "Conol—一条 Prompt，让我几台电脑上的 Claude Code 和 Codex 一起干活", "short": "一条 Prompt 调度几台电脑", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/qpkp0lzuzmgarle4lrrg2h1q"}, {"date": "2027-01-04", "md": "01-04", "dow": "周一", "week": 2, "sub": "r/coolgithubprojects", "product": "OWT", "status": "补图", "showcase": false, "notes": ["必须披露你和项目的关系", "只分享，不推销", "帖子要直接围绕 GitHub 项目"], "title": "OWT：一台对讲机，频道里是 255个Agent会话", "short": "一台对讲机，255 个 Session", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/sj077ytq0opbbmfc44aggl7r"}, {"date": "2027-01-05", "md": "01-05", "dow": "周二", "week": 2, "sub": "r/AI_Developers", "product": "Conol", "status": "审查", "showcase": false, "notes": ["必须披露关系（稿里已写「我独立开发」）", "别用「我刚发现」式说法；机器人发帖要标记", "正文带 conol.ai 链接 + 免费额度/付费说明"], "title": "Conol开发手记｜为什么Agent需要自己的笔记和项目管理", "short": "Conol 开发手记：笔记与项目管理", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/l9bkq7bsul3f8s30q3u9sgn7"}, {"date": "2027-01-06", "md": "01-06", "dow": "周三", "week": 2, "sub": "r/cyberDeck", "product": "KBD", "status": "审查", "showcase": false, "notes": ["先 Modmail 问版主收不收（KBD 不是 cyberdeck）", "版规：发 cyberdeck，别发 DIY 笔记本", "发前删掉「发帖备注」那段，不要复制进正文"], "title": "在我做了一把 13 键宏键盘，第二排的按键还能显示Agent的任务状态", "short": "13 键宏键盘（先问版主）", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/gl0dsn3ecuy7pwu86djshbgs"}, {"date": "2027-01-07", "md": "01-07", "dow": "周四", "week": 2, "sub": "r/AgentsOfAI", "product": "OWT", "status": "补图", "showcase": false, "notes": ["GitHub 链接放评论区", "正文要写详细说明", "别重复发同一项目；注明原作者"], "title": "Session 即频道：OWT怎么用一台对讲机同时管 255 个Agent 会话", "short": "Session 即频道", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/fqz0lqejnarv79t3ancqafp1"}, {"date": "2027-01-08", "md": "01-08", "dow": "周五", "week": 2, "sub": "r/Vibecoding", "product": "Conol", "status": "门槛", "showcase": false, "notes": ["本版要 10 karma（仅本版，不是总 karma）才能发", "没攒够就留空，不顺延", "版规：要有教育内容，不能只丢链接"], "title": "我用 Conol的 来管理 Claude Code 和Codex", "short": "我用 Conol 管理 Claude Code 和 Codex", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/c0rbz5pn1kocz23u5v30n75i"}, {"date": "2027-01-09", "md": "01-09", "dow": "周六", "week": 2, "sub": "r/macro_pads", "product": "KBD", "status": "新稿", "showcase": false, "notes": ["写清 BOM：STM32F072CBT6、Kailh Choc V2、SK6812", "选对 flair；不能只发图", "6,641 人的小版"], "title": "KBD 新稿：OpenMicroKbd（macropad）", "short": "KBD 新稿 · macropad", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/g9pusui3gmp69n4itu17d4dd"}, {"date": "2027-01-10", "md": "01-10", "dow": "周日", "week": 2, "sub": "r/VibeCodeDevs", "product": "OWT", "status": "补图", "showcase": true, "notes": ["Showcase Sunday 标签", "必须带仓库链接", "写清「哪里坏了、怎么修」；长复盘可超 4 段"], "title": "Agent 画得了原理图、写得了固件，但判断不了屏幕亮不亮：OWT 的 5 周 Vibe Coding 记录", "short": "5 周 Vibe Coding 复盘", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/hcfq6b0mewxbfybp9jslcymj"}, {"date": "2027-01-11", "md": "01-11", "dow": "周一", "week": 3, "sub": "r/foss", "product": "CoHDL", "status": "新稿", "showcase": false, "notes": ["只收 FOSS：写清许可、仓库、怎么跑", "30 天内不重复发同一项目", "不能只贴链接"], "title": "CoHDL 新稿：r/foss", "short": "CoHDL 新稿 · r/foss", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/puznbna5xenjn0zvheeyja42"}, {"date": "2027-01-12", "md": "01-12", "dow": "周二", "week": 3, "sub": "r/Compilers", "product": "CoHDL", "status": "新稿", "showcase": false, "notes": ["写编译器实现：类型系统、结构化报错", "不要写成产品营销"], "title": "CoHDL 新稿：编译器实现角度", "short": "CoHDL 新稿 · Compilers", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/qzv3csb54csirynv0x3v099o"}, {"date": "2027-01-13", "md": "01-13", "dow": "周三", "week": 3, "sub": "r/indiehackers", "product": "KBD", "status": "新稿", "showcase": false, "notes": ["挂 SHOW IH flair，写成求拍砖", "每号每产品只有 1 次", "伪装成创业故事的广告会被删"], "title": "KBD 新稿：OpenMicroKbd（SHOW IH）", "short": "KBD 新稿 · SHOW IH", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/lp5hqdm6huvl6maojlicbwjq"}, {"date": "2027-01-14", "md": "01-14", "dow": "周四", "week": 3, "sub": "r/madeinrust", "product": "CoHDL", "status": "新稿", "showcase": false, "notes": ["必须 Rust 项目，给能看懂的演示", "不能只贴链接"], "title": "CoHDL 新稿：Rust 编译器", "short": "CoHDL 新稿 · madeinrust", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/c85qdgy2iytwfkl9borbs75u"}, {"date": "2027-01-15", "md": "01-15", "dow": "周五", "week": 3, "sub": "r/functionalprint", "product": "OWT", "status": "新稿", "showcase": false, "notes": ["必须有功能，从 3D 打印外壳切", "不贴销售/众筹链接", "630,572 人的大版"], "title": "OWT 新稿：3D 打印外壳 / 零件", "short": "OWT 新稿 · functionalprint", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/m61msh5n6phh29uktysl0tmu"}, {"date": "2027-01-16", "md": "01-16", "dow": "周六", "week": 3, "sub": "r/vibecoding", "product": "OWT", "status": "待补", "showcase": false, "notes": ["稿里 3 处「待补」：分工 / 遇到的问题 / 验证", "版规：要写清怎么做的（工具、流程、见解）", "本版要 10 karma；工具类要版主批准"], "title": "OWT——我vibe coding 了台手掌大的设备，替我盯着所agent干活（全开源）", "short": "OWT · 待补 3 处", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/l2ewbpc0pe6da2c8zsy95v2i"}, {"date": "2027-01-17", "md": "01-17", "dow": "周日", "week": 3, "sub": "留白", "product": "", "status": "留白", "showcase": false, "notes": ["Showcase 无稿", "可回评论、补稿"], "title": "留白", "short": "", "url": ""}], "weeks": [{"n": 1, "range": "12-28 – 01-03", "summary": "OWT 3 · KBD 2 · Conol 2"}, {"n": 2, "range": "01-04 – 01-10", "summary": "OWT 3 · KBD 2 · Conol 2"}, {"n": 3, "range": "01-11 – 01-17", "summary": "CoHDL 3 · OWT 2 · KBD 1 · 留白 1"}], "prep": ["改 KBD 两篇：r/DIYElectronics 删 3 处「电容触摸板」；r/opensource 删「PCB 铜箔做的电容触摸板」，「宏建盘」两处改「宏键盘」", "补图 5 篇：r/DIYElectronics、r/buildinpublic、r/coolgithubprojects、r/AgentsOfAI、r/VibeCodeDevs 两篇（配图还是占位文字）", "给 r/ai_tools 定标题（草稿只有「OWT——」）", "读一遍 r/SideProject 的社区规则（笔记里还没整理）", "Modmail 问 r/cyberDeck 版主：13 键宏键盘收不收", "补 r/vibecoding 三处「待补」：分工 / 遇到的问题 / 验证", "r/Vibecoding 要本版 10 karma → 先在本版回评论攒 karma"], "rules": [{"sub": "r/DIYElectronics", "product": "KBD", "promote": "可以，但不能推店铺/商品/众筹", "links": "正文可放 GitHub", "flair": "笔记没写", "hard": "通常不收视频；不要跨版刷同一问题；禁机器人 spam", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/sjmwatkmjs68g7sht7duw6qt"}, {"sub": "r/ai_tools", "product": "OWT", "promote": "可以，须公开关联", "links": "正文可", "flair": "选 Dev showcase", "hard": "内容要直接关于 AI 工具/工作流；避免过度发帖；要真实经历", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/ddkgo4t4r4n7tmx259qhnlzr"}, {"sub": "r/AgentsOfAI", "product": "OWT、Conol", "promote": "可以，正文须详细说明", "links": "评论区", "flair": "笔记没写", "hard": "必须直接关于 AI Agent；禁 AI slop、不重复发同一链接；注明原作者；先搜索再发", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/dvpwdqbaah2rvw35mij3bp4b"}, {"sub": "r/buildinpublic", "product": "OWT", "promote": "可以，但必须是过程帖", "links": "正文可", "flair": "笔记没写", "hard": "讲进展、教训、求反馈；工具注明免费/付费/affiliate；只宣传不介绍过程会被拒", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/yfua1xcqosqk0d8jickoiuwo"}, {"sub": "r/opensource", "product": "KBD", "promote": "可以，Tag 用 Promotional", "links": "正文要有源文件直链", "flair": "Promotional", "hard": "OSI 开源许可；写清项目名、许可、功能、与同类对比；每个项目只发一条", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/kfzwhhyrb9tv6za8wtl9aatu"}, {"sub": "r/SideProject", "product": "OWT", "promote": "版规未整理", "links": "发前按版规", "flair": "发前按版规", "hard": "先读社区规则", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/nllg1dz25g7kv35kd0odnlgq"}, {"sub": "r/VibeCodeDevs", "product": "OWT、Conol", "promote": "可以，须有教育/复盘内容", "links": "正文放仓库链接或 demo", "flair": "展示帖挂 Showcase Sunday", "hard": "周日展示日；一般 ≤4 段（复盘可长）；至少仓库链接/在线 demo/带说明截图/踩坑经验之一；「以推广为目的的账号」不受欢迎；禁返利链接、别推别的 Discord/版；别贴 AI 生成文字", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/qpkp0lzuzmgarle4lrrg2h1q"}, {"sub": "r/coolgithubprojects", "product": "OWT", "promote": "可以，须披露关联；只分享不推销", "links": "正文可", "flair": "笔记没写", "hard": "必须直接关于 GitHub 项目；不推广公司/产品/课程/社媒；AI 内容允许", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/sj077ytq0opbbmfc44aggl7r"}, {"sub": "r/macro_pads", "product": "KBD", "promote": "可以，必须打推广类 flair", "links": "正文带细节", "flair": "必须选对", "hard": "必须专讲 macropad，写清单片机、软件、零件；不能只发图/视频；6,641 人", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/g9pusui3gmp69n4itu17d4dd"}, {"sub": "r/Compilers", "product": "CoHDL", "promote": "内部整理：不收产品营销", "links": "—", "flair": "笔记没写", "hard": "要编译器实现的技术讨论，有具体目标平台和可检验结果；不要泛泛「我做了个编译器」", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/qzv3csb54csirynv0x3v099o"}, {"sub": "r/indiehackers", "product": "KBD", "promote": "每号每产品 1 次，求反馈非广告", "links": "—", "flair": "SHOW IH", "hard": "用掉这次没有第二次；伪装成创业故事的广告会被删；196,555 人", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/lp5hqdm6huvl6maojlicbwjq"}, {"sub": "r/AI_Agents", "product": "Conol", "promote": "可以，≤1/10 的帖子/评论", "links": "评论区；项目展示走每周项目展示帖", "flair": "笔记没写", "hard": "先活跃再发帖；禁 spam（永封）；禁低质量、纯引流", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/stgdaohfkt9asyefd9y9uebo"}, {"sub": "r/foss", "product": "CoHDL", "promote": "必须是自由/开源软件", "links": "正文可", "flair": "笔记没写", "hard": "只收 FOSS；30 天内不重复发同一项目；不能只贴链接", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/puznbna5xenjn0zvheeyja42"}, {"sub": "r/cyberDeck", "product": "KBD、OWT", "promote": "允许", "links": "—", "flair": "笔记没写", "hard": "只收 cyberdeck（不是 DIY 笔记本）；不严格符合也能发，但 KBD 这种键盘先 Modmail 问版主；无 AI 条款；17.1 万人", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/gl0dsn3ecuy7pwu86djshbgs"}, {"sub": "r/functionalprints", "product": "KBD", "promote": "有条件：不能只是推广号", "links": "正文可", "flair": "笔记没写", "hard": "说清「功能」；用了 AI 必须事先说明；不卖、不发 Kickstarter；禁 X/FB/IG 链接；49,923 人", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/kywp7ddeq948w5dsgjiz6gcv"}, {"sub": "r/madeinrust", "product": "CoHDL", "promote": "内部整理：非 Rust 不发", "links": "—", "flair": "笔记没写", "hard": "必须是 Rust 项目，给读者能直接看懂的结果或演示；不能只贴链接", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/c85qdgy2iytwfkl9borbs75u"}, {"sub": "r/functionalprint", "product": "OWT", "promote": "留了口子：平时参与即可分享", "links": "正文可", "flair": "笔记没写", "hard": "只发有功能的东西（玩具、装饰容器、首饰、灯会删）；不贴销售/众筹/拍卖链接；提问/新闻会被删；630,572 人", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/m61msh5n6phh29uktysl0tmu"}, {"sub": "r/vibecoding", "product": "OWT、Conol", "promote": "可以，须有教育内容（工具、流程、见解）", "links": "正文可", "flair": "笔记没写", "hard": "要写清怎么做的（工具、流程、见解）；Vibe 编码开发工具要版主批准（X 社区提交）；禁纯 AI 垃圾；禁软性推销；别只丢链接", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/l2ewbpc0pe6da2c8zsy95v2i"}, {"sub": "r/Vibecoding", "product": "Conol", "promote": "可以，须有教育内容", "links": "正文可", "flair": "笔记没写", "hard": "本版要 10 karma（仅本版，不是总 karma）才能发；禁纯 AI 垃圾；禁软性推销；别对 vibe coding 悲观", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/c0rbz5pn1kocz23u5v30n75i"}, {"sub": "r/AI_Developers", "product": "Conol", "promote": "可以，须披露关系", "links": "正文可", "flair": "笔记没写", "hard": "机器人发帖须标记；推广必须披露关系；「我刚发现」式虚假宣传永封；侮辱要有实质", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/l9bkq7bsul3f8s30q3u9sgn7"}, {"sub": "r/LLMDevs", "product": "", "promote": "商业推广基本禁止", "links": "—", "flair": "—", "hard": "广告须免费版与付费版功能完全一致（或 FOSS＋版主批准）；伪装营销永封", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/scqkh28gpi5nznqj543pokz1"}], "namechecks": ["笔记里写的 r/AgentOfAI → 实际要发 \u003cb>r/AgentsOfAI\u003c/b>", "笔记里写的 r/VibCodeDevs → 实际要发 \u003cb>r/VibeCodeDevs\u003c/b>", "r/Vibecoding 与 r/vibecoding 两种拼法 → 大概率同一个版，发前在地址栏确认落点；两篇笔记抓到的版规也不一样（10 karma / 工具报批），以现场为准", "r/functionalprints（约 5 万人）和 r/functionalprint（约 63 万人）→ \u003cb>两个不同的版\u003c/b>"], "insurance": ["哪天稿没改好、图没补，就空着，不拿次一等的稿顶上；不顺延，不补发。", "同一板块被删一次 → 这个版停 7 天再看；被删两次 → 这个版先放下。", "连续三周每天发自己的项目，是反垃圾系统最敏感的形状（r/VibeCodeDevs 版规原话：以推广为目的的账号不受欢迎）。看到某天帖子被踩到 0、没人回，就把下一周先缓一缓，拿那几天去别人的帖子里正常回评论。"], "parked": [{"name": "KBD 新稿 · r/functionalprints", "why": "第 3 周没位置了 → 01-16 空出来就顶；发前先说明用了 AI，不卖、禁 X/FB/IG 链接"}, {"name": "Conol 新稿 · r/AI_Agents", "why": "门槛：本版要 ≥9 条非推广评论（自荐 ≤1/10）才发 → 达标后插 01-16 空档"}, {"name": "KBD 新稿 · r/AIToolBench", "why": "没有版规笔记 → 要发先查版规"}, {"name": "Lan 的 OWT 测评 · r/AIToolBench", "why": "这次只用 Tony 的号；没有版规笔记 → 要发先查版规、换号"}, {"name": "Conol · r/LLMDevs", "why": "版规第 5 条：广告要求「免费版功能与付费版完全一致」→ Conol 有付费功能；第 10 条伪装营销永封 → 不发，只在版里做纯讨论"}, {"name": "旧笔记 · r/AI_Developers（暂缓）", "why": "旧的那篇状态对不上 → 本轮改用新写的《Conol 开发手记》（01-05）"}]}</script>
+<script id="app-data" type="application/json">{"version": 3, "days": [{"date": "2026-12-28", "md": "12-28", "dow": "周一", "week": 1, "sub": "r/DIYElectronics", "product": "KBD", "status": "补图", "showcase": false, "notes": ["先删 3 处「电容触摸板」", "图文帖，不发视频", "不贴商品/众筹链接"], "title": "OpenMicroKbd：兼容 Codex Micro的开源宏键盘，13 个键帽就是 13 个会话的状态灯", "short": "OpenMicroKbd 宏键盘", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/sjmwatkmjs68g7sht7duw6qt"}, {"date": "2026-12-29", "md": "12-29", "dow": "周二", "week": 1, "sub": "r/ai_tools", "product": "OWT", "status": "定稿", "showcase": false, "notes": ["flair：Dev showcase", "标题未定（草稿只有「OWT——」）", "须公开关联"], "title": "OWT——（标题待定）", "short": "OWT 工具帖（标题待定）", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/ddkgo4t4r4n7tmx259qhnlzr"}, {"date": "2026-12-30", "md": "12-30", "dow": "周三", "week": 1, "sub": "", "product": "", "status": "留白", "showcase": false, "notes": [], "title": "留白", "short": "", "url": ""}, {"date": "2026-12-31", "md": "12-31", "dow": "周四", "week": 1, "sub": "r/AgentsOfAI", "product": "Conol", "status": "审查", "showcase": false, "notes": ["链接放评论区（conol.ai 挪到评论区）", "正文要写详细说明", "披露作者身份"], "title": "我给 Claude Code 和 Codex 又套了一层 Agent，叫 Conol", "short": "又套一层 Agent，叫 Conol", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/dvpwdqbaah2rvw35mij3bp4b"}, {"date": "2027-01-01", "md": "01-01", "dow": "周五", "week": 1, "sub": "", "product": "", "status": "留白", "showcase": false, "notes": [], "title": "留白", "short": "", "url": ""}, {"date": "2027-01-02", "md": "01-02", "dow": "周六", "week": 1, "sub": "", "product": "", "status": "留白", "showcase": false, "notes": [], "title": "留白", "short": "", "url": ""}, {"date": "2027-01-03", "md": "01-03", "dow": "周日", "week": 1, "sub": "", "product": "", "status": "留白", "showcase": false, "notes": [], "title": "留白", "short": "", "url": ""}, {"date": "2027-01-04", "md": "01-04", "dow": "周一", "week": 2, "sub": "r/opensource", "product": "KBD", "status": "定稿", "showcase": false, "notes": ["Tag：Promotional · 每个项目只发一条", "删「铜箔电容触摸板」", "两处「宏建盘」→「宏键盘」"], "title": "我做了一把成本不到40美金，Codex能直接识别的开源宏建盘，同样支持Claude Code、Conol等多个的agent", "short": "不到 40 美金的开源宏键盘", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/kfzwhhyrb9tv6za8wtl9aatu"}, {"date": "2027-01-05", "md": "01-05", "dow": "周二", "week": 2, "sub": "", "product": "", "status": "留白", "showcase": false, "notes": [], "title": "留白", "short": "", "url": ""}, {"date": "2027-01-06", "md": "01-06", "dow": "周三", "week": 2, "sub": "", "product": "", "status": "留白", "showcase": false, "notes": [], "title": "留白", "short": "", "url": ""}, {"date": "2027-01-07", "md": "01-07", "dow": "周四", "week": 2, "sub": "", "product": "", "status": "留白", "showcase": false, "notes": [], "title": "留白", "short": "", "url": ""}, {"date": "2027-01-08", "md": "01-08", "dow": "周五", "week": 2, "sub": "", "product": "", "status": "留白", "showcase": false, "notes": [], "title": "留白", "short": "", "url": ""}, {"date": "2027-01-09", "md": "01-09", "dow": "周六", "week": 2, "sub": "", "product": "", "status": "留白", "showcase": false, "notes": [], "title": "留白", "short": "", "url": ""}, {"date": "2027-01-10", "md": "01-10", "dow": "周日", "week": 2, "sub": "r/VibeCodeDevs", "product": "OWT", "status": "补图", "showcase": true, "notes": ["Showcase Sunday 标签", "必须带仓库链接", "写清「哪里坏了、怎么修」；长复盘可超 4 段"], "title": "Agent 画得了原理图、写得了固件，但判断不了屏幕亮不亮：OWT 的 5 周 Vibe Coding 记录", "short": "5 周 Vibe Coding 复盘", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/hcfq6b0mewxbfybp9jslcymj"}, {"date": "2027-01-11", "md": "01-11", "dow": "周一", "week": 3, "sub": "", "product": "", "status": "留白", "showcase": false, "notes": [], "title": "留白", "short": "", "url": ""}, {"date": "2027-01-12", "md": "01-12", "dow": "周二", "week": 3, "sub": "r/buildinpublic", "product": "OWT", "status": "补图", "showcase": false, "notes": ["必须写成过程帖（进展＋教训＋求反馈）", "注明工具免费/付费", "「How to Build a PCB」段还写着（补充）"], "title": "OWT 从一块 2.16 寸状态屏，到一台给Agent用的对讲机", "short": "从 2.16 寸状态屏到对讲机", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/yfua1xcqosqk0d8jickoiuwo"}, {"date": "2027-01-13", "md": "01-13", "dow": "周三", "week": 3, "sub": "", "product": "", "status": "留白", "showcase": false, "notes": [], "title": "留白", "short": "", "url": ""}, {"date": "2027-01-14", "md": "01-14", "dow": "周四", "week": 3, "sub": "", "product": "", "status": "留白", "showcase": false, "notes": [], "title": "留白", "short": "", "url": ""}, {"date": "2027-01-15", "md": "01-15", "dow": "周五", "week": 3, "sub": "", "product": "", "status": "留白", "showcase": false, "notes": [], "title": "留白", "short": "", "url": ""}, {"date": "2027-01-16", "md": "01-16", "dow": "周六", "week": 3, "sub": "r/foss", "product": "CoHDL", "status": "新稿", "showcase": false, "notes": ["只收 FOSS：写清许可、仓库、怎么跑", "30 天内不重复发同一项目", "不能只贴链接"], "title": "CoHDL 新稿：r/foss", "short": "CoHDL 新稿 · r/foss", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/puznbna5xenjn0zvheeyja42"}, {"date": "2027-01-17", "md": "01-17", "dow": "周日", "week": 3, "sub": "r/VibeCodeDevs", "product": "Conol", "status": "审查", "showcase": true, "notes": ["Showcase Sunday 标签", "配图还是占位文字，发前补图", "至少带仓库链接 / demo / 截图 / 踩坑经验；≤4 段（复盘可长）"], "title": "Conol—一条 Prompt，让我几台电脑上的 Claude Code 和 Codex 一起干活", "short": "一条 Prompt 调度几台电脑", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/qpkp0lzuzmgarle4lrrg2h1q"}, {"date": "2027-01-18", "md": "01-18", "dow": "周一", "week": 4, "sub": "r/cyberDeck", "product": "KBD", "status": "审查", "showcase": false, "notes": ["先 Modmail 问版主收不收（KBD 不是 cyberdeck）", "版规：发 cyberdeck，别发 DIY 笔记本", "发前删掉「发帖备注」那段，不要复制进正文"], "title": "在我做了一把 13 键宏键盘，第二排的按键还能显示Agent的任务状态", "short": "13 键宏键盘（先问版主）", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/gl0dsn3ecuy7pwu86djshbgs"}, {"date": "2027-01-19", "md": "01-19", "dow": "周二", "week": 4, "sub": "r/coolgithubprojects", "product": "OWT", "status": "补图", "showcase": false, "notes": ["必须披露你和项目的关系", "只分享，不推销", "帖子要直接围绕 GitHub 项目"], "title": "OWT：一台对讲机，频道里是 255个Agent会话", "short": "一台对讲机，255 个 Session", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/sj077ytq0opbbmfc44aggl7r"}, {"date": "2027-01-20", "md": "01-20", "dow": "周三", "week": 4, "sub": "", "product": "", "status": "留白", "showcase": false, "notes": [], "title": "留白", "short": "", "url": ""}, {"date": "2027-01-21", "md": "01-21", "dow": "周四", "week": 4, "sub": "", "product": "", "status": "留白", "showcase": false, "notes": [], "title": "留白", "short": "", "url": ""}, {"date": "2027-01-22", "md": "01-22", "dow": "周五", "week": 4, "sub": "", "product": "", "status": "留白", "showcase": false, "notes": [], "title": "留白", "short": "", "url": ""}, {"date": "2027-01-23", "md": "01-23", "dow": "周六", "week": 4, "sub": "", "product": "", "status": "留白", "showcase": false, "notes": [], "title": "留白", "short": "", "url": ""}, {"date": "2027-01-24", "md": "01-24", "dow": "周日", "week": 4, "sub": "", "product": "", "status": "留白", "showcase": false, "notes": [], "title": "留白", "short": "", "url": ""}, {"date": "2027-01-25", "md": "01-25", "dow": "周一", "week": 5, "sub": "", "product": "", "status": "留白", "showcase": false, "notes": [], "title": "留白", "short": "", "url": ""}, {"date": "2027-01-26", "md": "01-26", "dow": "周二", "week": 5, "sub": "r/AgentsOfAI", "product": "OWT", "status": "补图", "showcase": false, "notes": ["GitHub 链接放评论区", "正文要写详细说明", "别重复发同一项目；注明原作者"], "title": "Session 即频道：OWT怎么用一台对讲机同时管 255 个Agent 会话", "short": "Session 即频道", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/fqz0lqejnarv79t3ancqafp1"}, {"date": "2027-01-27", "md": "01-27", "dow": "周三", "week": 5, "sub": "", "product": "", "status": "留白", "showcase": false, "notes": [], "title": "留白", "short": "", "url": ""}, {"date": "2027-01-28", "md": "01-28", "dow": "周四", "week": 5, "sub": "r/AI_Developers", "product": "Conol", "status": "审查", "showcase": false, "notes": ["必须披露关系（稿里已写「我独立开发」）", "别用「我刚发现」式说法；机器人发帖要标记", "正文带 conol.ai 链接 + 免费额度/付费说明"], "title": "Conol开发手记｜为什么Agent需要自己的笔记和项目管理", "short": "Conol 开发手记：笔记与项目管理", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/l9bkq7bsul3f8s30q3u9sgn7"}, {"date": "2027-01-29", "md": "01-29", "dow": "周五", "week": 5, "sub": "", "product": "", "status": "留白", "showcase": false, "notes": [], "title": "留白", "short": "", "url": ""}, {"date": "2027-01-30", "md": "01-30", "dow": "周六", "week": 5, "sub": "r/Compilers", "product": "CoHDL", "status": "新稿", "showcase": false, "notes": ["写编译器实现：类型系统、结构化报错", "不要写成产品营销"], "title": "CoHDL 新稿：编译器实现角度", "short": "CoHDL 新稿 · Compilers", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/qzv3csb54csirynv0x3v099o"}, {"date": "2027-01-31", "md": "01-31", "dow": "周日", "week": 5, "sub": "", "product": "", "status": "留白", "showcase": false, "notes": [], "title": "留白", "short": "", "url": ""}, {"date": "2027-02-01", "md": "02-01", "dow": "周一", "week": 6, "sub": "r/macro_pads", "product": "KBD", "status": "新稿", "showcase": false, "notes": ["写清 BOM：STM32F072CBT6、Kailh Choc V2、SK6812", "选对 flair；不能只发图", "6,641 人的小版"], "title": "KBD 新稿：OpenMicroKbd（macropad）", "short": "KBD 新稿 · macropad", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/g9pusui3gmp69n4itu17d4dd"}, {"date": "2027-02-02", "md": "02-02", "dow": "周二", "week": 6, "sub": "r/SideProject", "product": "OWT", "status": "审查", "showcase": false, "notes": ["版规已核：rules 列表为空（0 条）、无 flair 可选", "稿里有 GitHub / 官网 / 网页 Demo 链接 → 正文可放", "发前扫一眼帖子的最新版规"], "title": "OWT：一台开源对讲机，按住侧键就能给电脑上的 Agent 派活", "short": "按住侧键给 Agent 派活", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/nllg1dz25g7kv35kd0odnlgq"}, {"date": "2027-02-03", "md": "02-03", "dow": "周三", "week": 6, "sub": "", "product": "", "status": "留白", "showcase": false, "notes": [], "title": "留白", "short": "", "url": ""}, {"date": "2027-02-04", "md": "02-04", "dow": "周四", "week": 6, "sub": "", "product": "", "status": "留白", "showcase": false, "notes": [], "title": "留白", "short": "", "url": ""}, {"date": "2027-02-05", "md": "02-05", "dow": "周五", "week": 6, "sub": "", "product": "", "status": "留白", "showcase": false, "notes": [], "title": "留白", "short": "", "url": ""}, {"date": "2027-02-06", "md": "02-06", "dow": "周六", "week": 6, "sub": "", "product": "", "status": "留白", "showcase": false, "notes": [], "title": "留白", "short": "", "url": ""}, {"date": "2027-02-07", "md": "02-07", "dow": "周日", "week": 6, "sub": "", "product": "", "status": "留白", "showcase": false, "notes": [], "title": "留白", "short": "", "url": ""}, {"date": "2027-02-08", "md": "02-08", "dow": "周一", "week": 7, "sub": "", "product": "", "status": "留白", "showcase": false, "notes": [], "title": "留白", "short": "", "url": ""}, {"date": "2027-02-09", "md": "02-09", "dow": "周二", "week": 7, "sub": "r/functionalprint", "product": "OWT", "status": "新稿", "showcase": false, "notes": ["必须有功能，从 3D 打印外壳切", "不贴销售/众筹链接", "630,572 人的大版"], "title": "OWT 新稿：3D 打印外壳 / 零件", "short": "OWT 新稿 · functionalprint", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/m61msh5n6phh29uktysl0tmu"}, {"date": "2027-02-10", "md": "02-10", "dow": "周三", "week": 7, "sub": "", "product": "", "status": "留白", "showcase": false, "notes": [], "title": "留白", "short": "", "url": ""}, {"date": "2027-02-11", "md": "02-11", "dow": "周四", "week": 7, "sub": "r/Vibecoding", "product": "Conol", "status": "门槛", "showcase": false, "notes": ["本版要 10 karma（仅本版，不是总 karma）才能发", "没攒够就留空，不顺延", "版规：要有教育内容，不能只丢链接"], "title": "我用 Conol的 来管理 Claude Code 和Codex", "short": "我用 Conol 管理 Claude Code 和 Codex", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/c0rbz5pn1kocz23u5v30n75i"}, {"date": "2027-02-12", "md": "02-12", "dow": "周五", "week": 7, "sub": "", "product": "", "status": "留白", "showcase": false, "notes": [], "title": "留白", "short": "", "url": ""}, {"date": "2027-02-13", "md": "02-13", "dow": "周六", "week": 7, "sub": "r/madeinrust", "product": "CoHDL", "status": "新稿", "showcase": false, "notes": ["必须 Rust 项目，给能看懂的演示", "不能只贴链接"], "title": "CoHDL 新稿：Rust 编译器", "short": "CoHDL 新稿 · madeinrust", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/c85qdgy2iytwfkl9borbs75u"}, {"date": "2027-02-14", "md": "02-14", "dow": "周日", "week": 7, "sub": "", "product": "", "status": "留白", "showcase": false, "notes": [], "title": "留白", "short": "", "url": ""}, {"date": "2027-02-15", "md": "02-15", "dow": "周一", "week": 8, "sub": "r/indiehackers", "product": "KBD", "status": "新稿", "showcase": false, "notes": ["挂 SHOW IH flair，写成求拍砖", "每号每产品只有 1 次", "伪装成创业故事的广告会被删"], "title": "KBD 新稿：OpenMicroKbd（SHOW IH）", "short": "KBD 新稿 · SHOW IH", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/lp5hqdm6huvl6maojlicbwjq"}, {"date": "2027-02-16", "md": "02-16", "dow": "周二", "week": 8, "sub": "r/vibecoding", "product": "OWT", "status": "待补", "showcase": false, "notes": ["稿里 3 处「待补」：分工 / 遇到的问题 / 验证", "版规：要写清怎么做的（工具、流程、见解）", "本版要 10 karma；工具类要版主批准"], "title": "OWT——我vibe coding 了台手掌大的设备，替我盯着所agent干活（全开源）", "short": "OWT · 待补 3 处", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/l2ewbpc0pe6da2c8zsy95v2i"}, {"date": "2027-02-17", "md": "02-17", "dow": "周三", "week": 8, "sub": "", "product": "", "status": "留白", "showcase": false, "notes": [], "title": "留白", "short": "", "url": ""}, {"date": "2027-02-18", "md": "02-18", "dow": "周四", "week": 8, "sub": "", "product": "", "status": "留白", "showcase": false, "notes": [], "title": "留白", "short": "", "url": ""}, {"date": "2027-02-19", "md": "02-19", "dow": "周五", "week": 8, "sub": "", "product": "", "status": "留白", "showcase": false, "notes": [], "title": "留白", "short": "", "url": ""}, {"date": "2027-02-20", "md": "02-20", "dow": "周六", "week": 8, "sub": "", "product": "", "status": "留白", "showcase": false, "notes": [], "title": "留白", "short": "", "url": ""}, {"date": "2027-02-21", "md": "02-21", "dow": "周日", "week": 8, "sub": "", "product": "", "status": "留白", "showcase": false, "notes": [], "title": "留白", "short": "", "url": ""}], "weeks": [{"n": 1, "range": "12-28 – 01-03", "summary": "OWT 1 · KBD 1 · Conol 1 · 留白 4"}, {"n": 2, "range": "01-04 – 01-10", "summary": "OWT 1 · KBD 1 · 留白 5"}, {"n": 3, "range": "01-11 – 01-17", "summary": "OWT 1 · CoHDL 1 · Conol 1 · 留白 4"}, {"n": 4, "range": "01-18 – 01-24", "summary": "OWT 1 · KBD 1 · 留白 5"}, {"n": 5, "range": "01-25 – 01-31", "summary": "OWT 1 · CoHDL 1 · Conol 1 · 留白 4"}, {"n": 6, "range": "02-01 – 02-07", "summary": "OWT 1 · KBD 1 · 留白 5"}, {"n": 7, "range": "02-08 – 02-14", "summary": "OWT 1 · CoHDL 1 · Conol 1 · 留白 4"}, {"n": 8, "range": "02-15 – 02-21", "summary": "OWT 1 · KBD 1 · 留白 5"}], "prep": ["改 KBD 两篇：r/DIYElectronics 删 3 处「电容触摸板」；r/opensource 删「PCB 铜箔做的电容触摸板」，「宏建盘」两处改「宏键盘」", "补图 5 篇：r/DIYElectronics、r/buildinpublic、r/coolgithubprojects、r/AgentsOfAI、r/VibeCodeDevs（OWT）", "给 r/ai_tools 定标题（草稿只有「OWT——」）", "r/SideProject 版规已核：rules 列表为空（0 条）、无 flair 可选、链接正文可放（见该篇笔记顶部标注）", "Modmail 问 r/cyberDeck 版主：13 键宏键盘收不收", "补 r/vibecoding 三处「待补」：分工 / 遇到的问题 / 验证", "r/Vibecoding 要本版 10 karma → 先在本版回评论攒 karma", "r/VibeCodeDevs（Conol，01-17）的配图还是占位文字，也补上"], "rules": [{"sub": "r/DIYElectronics", "product": "KBD", "promote": "可以，但不能推店铺/商品/众筹", "links": "正文可放 GitHub", "flair": "笔记没写", "hard": "通常不收视频；不要跨版刷同一问题；禁机器人 spam", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/sjmwatkmjs68g7sht7duw6qt"}, {"sub": "r/ai_tools", "product": "OWT", "promote": "可以，须公开关联", "links": "正文可", "flair": "选 Dev showcase", "hard": "内容要直接关于 AI 工具/工作流；避免过度发帖；要真实经历", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/ddkgo4t4r4n7tmx259qhnlzr"}, {"sub": "r/AgentsOfAI", "product": "OWT、Conol", "promote": "可以，正文须详细说明", "links": "评论区", "flair": "笔记没写", "hard": "必须直接关于 AI Agent；禁 AI slop、不重复发同一链接；注明原作者；先搜索再发", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/dvpwdqbaah2rvw35mij3bp4b"}, {"sub": "r/buildinpublic", "product": "OWT", "promote": "可以，但必须是过程帖", "links": "正文可", "flair": "笔记没写", "hard": "讲进展、教训、求反馈；工具注明免费/付费/affiliate；只宣传不介绍过程会被拒", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/yfua1xcqosqk0d8jickoiuwo"}, {"sub": "r/opensource", "product": "KBD", "promote": "可以，Tag 用 Promotional", "links": "正文要有源文件直链", "flair": "Promotional", "hard": "OSI 开源许可；写清项目名、许可、功能、与同类对比；每个项目只发一条", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/kfzwhhyrb9tv6za8wtl9aatu"}, {"sub": "r/SideProject", "product": "OWT", "promote": "版规未列（rules 0 条）", "links": "正文可放", "flair": "无 flair 可选", "hard": "2026-12-25 核：rules 列表为空；发前再看一眼社区规则", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/nllg1dz25g7kv35kd0odnlgq"}, {"sub": "r/VibeCodeDevs", "product": "OWT、Conol", "promote": "可以，须有教育/复盘内容", "links": "正文放仓库链接或 demo", "flair": "展示帖挂 Showcase Sunday", "hard": "周日展示日；一般 ≤4 段（复盘可长）；至少仓库链接/在线 demo/带说明截图/踩坑经验之一；「以推广为目的的账号」不受欢迎；禁返利链接、别推别的 Discord/版；别贴 AI 生成文字", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/qpkp0lzuzmgarle4lrrg2h1q"}, {"sub": "r/coolgithubprojects", "product": "OWT", "promote": "可以，须披露关联；只分享不推销", "links": "正文可", "flair": "笔记没写", "hard": "必须直接关于 GitHub 项目；不推广公司/产品/课程/社媒；AI 内容允许", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/sj077ytq0opbbmfc44aggl7r"}, {"sub": "r/macro_pads", "product": "KBD", "promote": "可以，必须打推广类 flair", "links": "正文带细节", "flair": "必须选对", "hard": "必须专讲 macropad，写清单片机、软件、零件；不能只发图/视频；6,641 人", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/g9pusui3gmp69n4itu17d4dd"}, {"sub": "r/Compilers", "product": "CoHDL", "promote": "内部整理：不收产品营销", "links": "—", "flair": "笔记没写", "hard": "要编译器实现的技术讨论，有具体目标平台和可检验结果；不要泛泛「我做了个编译器」", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/qzv3csb54csirynv0x3v099o"}, {"sub": "r/indiehackers", "product": "KBD", "promote": "每号每产品 1 次，求反馈非广告", "links": "—", "flair": "SHOW IH", "hard": "用掉这次没有第二次；伪装成创业故事的广告会被删；196,555 人", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/lp5hqdm6huvl6maojlicbwjq"}, {"sub": "r/AI_Agents", "product": "Conol", "promote": "可以，≤1/10 的帖子/评论", "links": "评论区；项目展示走每周项目展示帖", "flair": "笔记没写", "hard": "先活跃再发帖；禁 spam（永封）；禁低质量、纯引流", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/stgdaohfkt9asyefd9y9uebo"}, {"sub": "r/foss", "product": "CoHDL", "promote": "必须是自由/开源软件", "links": "正文可", "flair": "笔记没写", "hard": "只收 FOSS；30 天内不重复发同一项目；不能只贴链接", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/puznbna5xenjn0zvheeyja42"}, {"sub": "r/cyberDeck", "product": "KBD、OWT", "promote": "允许", "links": "—", "flair": "笔记没写", "hard": "只收 cyberdeck（不是 DIY 笔记本）；不严格符合也能发，但 KBD 这种键盘先 Modmail 问版主；无 AI 条款；17.1 万人", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/gl0dsn3ecuy7pwu86djshbgs"}, {"sub": "r/functionalprints", "product": "KBD", "promote": "有条件：不能只是推广号", "links": "正文可", "flair": "笔记没写", "hard": "说清「功能」；用了 AI 必须事先说明；不卖、不发 Kickstarter；禁 X/FB/IG 链接；49,923 人", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/kywp7ddeq948w5dsgjiz6gcv"}, {"sub": "r/madeinrust", "product": "CoHDL", "promote": "内部整理：非 Rust 不发", "links": "—", "flair": "笔记没写", "hard": "必须是 Rust 项目，给读者能直接看懂的结果或演示；不能只贴链接", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/c85qdgy2iytwfkl9borbs75u"}, {"sub": "r/functionalprint", "product": "OWT", "promote": "留了口子：平时参与即可分享", "links": "正文可", "flair": "笔记没写", "hard": "只发有功能的东西（玩具、装饰容器、首饰、灯会删）；不贴销售/众筹/拍卖链接；提问/新闻会被删；630,572 人", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/m61msh5n6phh29uktysl0tmu"}, {"sub": "r/vibecoding", "product": "OWT、Conol", "promote": "可以，须有教育内容（工具、流程、见解）", "links": "正文可", "flair": "笔记没写", "hard": "要写清怎么做的（工具、流程、见解）；Vibe 编码开发工具要版主批准（X 社区提交）；禁纯 AI 垃圾；禁软性推销；别只丢链接", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/l2ewbpc0pe6da2c8zsy95v2i"}, {"sub": "r/Vibecoding", "product": "Conol", "promote": "可以，须有教育内容", "links": "正文可", "flair": "笔记没写", "hard": "本版要 10 karma（仅本版，不是总 karma）才能发；禁纯 AI 垃圾；禁软性推销；别对 vibe coding 悲观", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/c0rbz5pn1kocz23u5v30n75i"}, {"sub": "r/AI_Developers", "product": "Conol", "promote": "可以，须披露关系", "links": "正文可", "flair": "笔记没写", "hard": "机器人发帖须标记；推广必须披露关系；「我刚发现」式虚假宣传永封；侮辱要有实质", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/l9bkq7bsul3f8s30q3u9sgn7"}, {"sub": "r/LLMDevs", "product": "", "promote": "商业推广基本禁止", "links": "—", "flair": "—", "hard": "广告须免费版与付费版功能完全一致（或 FOSS＋版主批准）；伪装营销永封", "url": "https://conol.ai/workspace/gsuhm6g4aa08x95q2ynvhna9/note/scqkh28gpi5nznqj543pokz1"}], "namechecks": ["笔记里写的 r/AgentOfAI → 实际要发 \u003cb>r/AgentsOfAI\u003c/b>", "笔记里写的 r/VibCodeDevs → 实际要发 \u003cb>r/VibeCodeDevs\u003c/b>", "r/Vibecoding 与 r/vibecoding 两种拼法 → 大概率同一个版，发前在地址栏确认落点；两篇笔记抓到的版规也不一样（10 karma / 工具报批），以现场为准", "r/functionalprints（约 5 万人）和 r/functionalprint（约 63 万人）→ \u003cb>两个不同的版\u003c/b>"], "insurance": ["每周同一个项目最多发 1 篇（一周最多 4 篇：OWT / KBD / CoHDL / Conol 各 1），其余日期空着，不顺延、不补发。同一项目一周发两篇，是 Reddit 反垃圾最容易关联到的形状。", "哪天稿没改好、图没补、门槛没到，就空着，不拿次一等的稿顶上。", "同一板块被删一次 → 这个版停 7 天再看；被删两次 → 这个版先放下。", "八周里发的全是自己的项目：看到某天帖子被踩到 0、没人回，就把下一周先缓一缓，拿那几天去别人的帖子里正常回评论。"], "parked": [{"name": "KBD 新稿 · r/functionalprints", "why": "每周最多 1 篇 KBD，W3 / W5 / W7 还空着 → 稿写好就插最近的空周；发前先说明用了 AI，不卖、禁 X/FB/IG 链接"}, {"name": "Conol 新稿 · r/AI_Agents", "why": "门槛：本版要 ≥9 条非推广评论（自荐 ≤1/10）才发 → 达标后插没有 Conol 的周（W2 / W4 / W6 / W8）"}, {"name": "KBD 新稿 · r/AIToolBench", "why": "没有版规笔记 → 要发先查版规"}, {"name": "Lan 的 OWT 测评 · r/AIToolBench", "why": "这次只用 Tony 的号；没有版规笔记 → 要发先查版规、换号"}, {"name": "Conol · r/LLMDevs", "why": "版规第 5 条：广告要求「免费版功能与付费版完全一致」→ Conol 有付费功能；第 10 条伪装营销永封 → 不发，只在版里做纯讨论"}, {"name": "旧笔记 · r/AI_Developers（暂缓）", "why": "旧的那篇状态对不上 → 本轮改用新写的《Conol 开发手记》（01-28）"}]}</script>
 <script>
 const DEFAULT_DATA = JSON.parse(document.getElementById("app-data").textContent);
-const DATA_KEY = "rcal-data-v1";
+const DATA_KEY = "rcal-data-v3";
+const EDITOR_KEY = "rcal-editor-v1";
 const cloneData = o => JSON.parse(JSON.stringify(o));
 let DATA = cloneData(DEFAULT_DATA);
 let hasLocalEdits = false;
+let editorName = "";
+try { editorName = localStorage.getItem(EDITOR_KEY) || ""; } catch(e){}
 try {
   const raw = localStorage.getItem(DATA_KEY);
   if (raw){
@@ -396,6 +415,8 @@ try {
     if (s && Array.isArray(s.days)){
       DATA.days = s.days;
       if (Array.isArray(s.prep)) DATA.prep = s.prep;
+      if (s.updatedBy) DATA.updatedBy = s.updatedBy;
+      if (s.updatedAt) DATA.updatedAt = s.updatedAt;
       hasLocalEdits = true;
     }
   }
@@ -514,10 +535,12 @@ function updateStats(){
   $("#statTotal").textContent = posts.length;
   $("#statDone").textContent = posts.filter(d => doneMap[d.date]).length;
   const lede = $("#lede");
-  if (lede) lede.textContent = `2026-12-28 → 2027-01-17 · 三周 ${posts.length} 篇 · 一天最多 1 帖 · 点任意一天看详情`;
+  const parseDate = s => { const p = String(s).split("-").map(Number); return new Date(p[0], p[1]-1, p[2]); };
+  const first = DATA.days[0], last = DATA.days[DATA.days.length - 1];
+  if (lede) lede.textContent = `${first.date} → ${last.date} · ${DATA.weeks.length} 周 ${posts.length} 篇 · 一周同一项目最多 1 篇 · 一天最多 1 帖 · 点任意一天看详情`;
 
   const now = new Date(); now.setHours(0,0,0,0);
-  const start = new Date(2026, 11, 28), end = new Date(2027, 0, 17);
+  const start = parseDate(first.date), end = parseDate(last.date);
   const toStart = Math.round((start - now) / 86400000);
   const el = $("#statCount"), lbl = $("#statCountLabel");
   if (toStart > 0){ el.textContent = toStart; lbl.textContent = "天后开跑"; }
@@ -525,6 +548,13 @@ function updateStats(){
     const day = Math.floor((now - start) / 86400000) + 1;
     el.textContent = day; lbl.textContent = "第几天";
   } else { el.textContent = "—"; lbl.textContent = "已结束"; }
+}
+
+function buildWeekTabs(){
+  const el = $("#weekTabs");
+  if (!el) return;
+  el.innerHTML = `<button class="tab active" data-week="all" role="tab">全部</button>` +
+    DATA.weeks.map(w => `<button class="tab" data-week="${w.n}" role="tab">第 ${w.n} 周</button>`).join("");
 }
 
 function buildProductChips(){
@@ -678,9 +708,29 @@ function toggleDone(date){
 }
 
 /* ---------- 编辑 / 保存 ---------- */
+function currentEditor(){
+  const el = $("#editorName");
+  const v = (el && el.value || "").trim();
+  if (v) editorName = v;
+  return v || "未署名";
+}
+
+function fmtStamp(iso){
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (isNaN(d)) return "";
+  const pad = n => String(n).padStart(2, "0");
+  return `${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
 function persistData(){
   try {
-    localStorage.setItem(DATA_KEY, JSON.stringify({version: DATA.version || 2, days: DATA.days, prep: DATA.prep}));
+    DATA.updatedBy = currentEditor();
+    DATA.updatedAt = new Date().toISOString();
+    localStorage.setItem(DATA_KEY, JSON.stringify({
+      version: DATA.version || 3, days: DATA.days, prep: DATA.prep,
+      updatedBy: DATA.updatedBy, updatedAt: DATA.updatedAt
+    }));
     hasLocalEdits = true;
   } catch(e){ alert("保存失败：" + e.message); }
   updateEditState();
@@ -689,7 +739,12 @@ function persistData(){
 function updateEditState(){
   const el = $("#editState");
   if (!el) return;
-  el.textContent = hasLocalEdits ? "● 有本地修改（未发布）" : "未修改";
+  let t = hasLocalEdits ? "● 有本地修改（未发布）" : "未修改";
+  if (DATA.updatedAt){
+    const who = DATA.updatedBy ? DATA.updatedBy + " · " : "";
+    t += ` · 最后：${who}${fmtStamp(DATA.updatedAt)}`;
+  }
+  el.textContent = t;
   el.classList.toggle("dirty", hasLocalEdits);
 }
 
@@ -722,6 +777,84 @@ function download(name, text, type){
   document.body.appendChild(a);
   a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 3000);
+}
+
+/* ---------- 分享协作 ---------- */
+function b64urlFromBytes(bytes){
+  let bin = "";
+  for (let i = 0; i < bytes.length; i += 0x8000){
+    bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  }
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+function bytesFromB64url(s){
+  s = s.replace(/-/g, "+").replace(/_/g, "/");
+  while (s.length % 4) s += "=";
+  const bin = atob(s);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+async function encodeShare(obj){
+  const bytes = new TextEncoder().encode(JSON.stringify(obj));
+  if (typeof CompressionStream === "function"){
+    try {
+      const cs = new CompressionStream("deflate-raw");
+      const ab = await new Response(new Blob([bytes]).stream().pipeThrough(cs)).arrayBuffer();
+      return "z" + b64urlFromBytes(new Uint8Array(ab));
+    } catch(e){}
+  }
+  return "p" + b64urlFromBytes(bytes);
+}
+
+async function decodeShare(s){
+  const z = s.charAt(0) === "z";
+  let bytes = bytesFromB64url(s.slice(1));
+  if (z){
+    const ds = new DecompressionStream("deflate-raw");
+    bytes = new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(ds)).arrayBuffer());
+  }
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+
+async function buildShareLink(){
+  const payload = {
+    v: DATA.version || 3,
+    days: DATA.days,
+    prep: DATA.prep,
+    updatedBy: DATA.updatedBy || "",
+    updatedAt: DATA.updatedAt || ""
+  };
+  const enc = await encodeShare(payload);
+  return location.origin + location.pathname + "#data=" + enc;
+}
+
+async function applySharedLink(){
+  const h = location.hash || "";
+  const m = h.match(/^#data=(.+)$/);
+  if (!m) return false;
+  const n = $("#shareNotice");
+  try {
+    const obj = await decodeShare(m[1]);
+    if (!obj || !Array.isArray(obj.days) || !obj.days.length) throw new Error("分享链接里没有排期数据");
+    DATA.days = obj.days;
+    if (Array.isArray(obj.prep)) DATA.prep = obj.prep;
+    DATA.updatedBy = obj.updatedBy || "";
+    DATA.updatedAt = obj.updatedAt || "";
+    hasLocalEdits = true;
+    if (n){
+      const who = obj.updatedBy ? `来自 <b>${esc(obj.updatedBy)}</b>` : "来自分享链接";
+      const when = obj.updatedAt ? ` · ${esc(fmtStamp(obj.updatedAt))}` : "";
+      n.innerHTML = `📎 已打开分享链接（${who}${when}）。这就是对方发来的那一版：可以直接点「✎ 编辑」继续改，改完点「复制分享链接」发回去。`;
+      n.hidden = false;
+    }
+    return true;
+  } catch(e){
+    if (n){ n.textContent = "分享链接解析失败：" + e.message + " —— 下面显示的是默认排期。"; n.hidden = false; }
+    return false;
+  }
 }
 
 /* events */
@@ -793,6 +926,28 @@ $("#mEdit").addEventListener("submit", e => {
   rebuildAll();
   closeModal();
 });
+$("#editorName").addEventListener("input", e => {
+  editorName = e.target.value.trim();
+  try { localStorage.setItem(EDITOR_KEY, editorName); } catch(err){}
+});
+$("#shareBtn").addEventListener("click", async () => {
+  try {
+    const link = await buildShareLink();
+    const out = $("#shareOut");
+    out.value = link;
+    $("#shareRow").hidden = false;
+    out.focus(); out.select();
+    let copied = false;
+    try { await navigator.clipboard.writeText(link); copied = true; } catch(e){}
+    if (!copied){
+      try { copied = document.execCommand("copy"); } catch(e){}
+    }
+    $("#shareHint").textContent = copied
+      ? "链接已复制。发给老板／同事；对方打开就是这一版，可以直接继续改，改完再把新链接发回来："
+      : "复制下面的链接发给老板／同事（对方打开就是这一版，可以继续改，改完把新链接发回来）：";
+    if (!copied) out.select();
+  } catch(err){ alert("生成分享链接失败：" + err.message); }
+});
 $("#expJson").addEventListener("click", () => {
   download("reddit-calendar-data.json", JSON.stringify(DATA, null, 2), "application/json");
 });
@@ -838,7 +993,14 @@ $("#resetData").addEventListener("click", () => {
   rebuildAll();
 });
 
+window.addEventListener("hashchange", async () => {
+  const shared = await applySharedLink();
+  if (shared) rebuildAll();
+});
+
 /* init */
+$("#editorName").value = editorName;
+buildWeekTabs();
 buildProductChips();
 buildStatusSelect();
 buildPrep();
@@ -846,7 +1008,9 @@ buildRules();
 buildExtras();
 render();
 updateEditState();
-(function initDeepLink(){
+(async function boot(){
+  const shared = await applySharedLink();
+  if (shared) rebuildAll();
   const h = decodeURIComponent(location.hash.replace("#", ""));
   if (/^\d{4}-\d{2}-\d{2}$/.test(h) && DATA.days.some(d => d.date === h)) openModal(h);
 })();
